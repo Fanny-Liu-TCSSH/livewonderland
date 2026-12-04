@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Winter Wonderland 雪景村莊｜期末考複習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24445e;--sub:#5d7a92;--sky:#6ec5f2;--red:#e8505b;--green:#35c27f;--gold:#ffc94d;--card:#fffdf8;--line:#d6e8f5;
+--font:'Fredoka','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--font);color:var(--ink);background:#bfe5fb;-webkit-user-select:none;user-select:none}
+#sky{position:fixed;inset:0;background:linear-gradient(180deg,#1b1650 0%,#3a2a82 28%,#7a3f96 52%,#c4559c 72%,#f08aa0 88%,#ffc19a 100%)}
+#sky::after{content:'';position:absolute;left:0;right:0;top:6%;height:36%;background:radial-gradient(ellipse 60% 50% at 30% 50%,rgba(80,255,200,.22),transparent 70%),radial-gradient(ellipse 50% 45% at 62% 40%,rgba(160,120,255,.22),transparent 70%);filter:blur(18px);animation:aur 12s ease-in-out infinite alternate}
+@keyframes aur{from{opacity:.4;transform:translateX(-3%)}to{opacity:.9;transform:translateX(3%)}}
+#gl{position:fixed;left:0;top:0;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;will-change:transform;transition:opacity .25s}
+.labels.hide .lab,#labels.hide .lab{opacity:0!important}
+.lab .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(160deg,#ff7a85,#e8505b);border:3px solid #fff;box-shadow:0 4px 10px rgba(36,68,94,.28)}
+.lab .pin{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #fff;margin-top:-2px;filter:drop-shadow(0 3px 2px rgba(36,68,94,.25))}
+.lab .tick{display:none;position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;line-height:22px;text-align:center;border:2px solid #fff;font-weight:700}
+.lab.done .n{background:linear-gradient(160deg,#58d79c,#2fae72)}
+.lab.done .tick{display:block}
+.lab.bonus .n{width:auto;min-width:44px;padding:0 12px;border-radius:24px;background:linear-gradient(160deg,#ffd75e,#ff9f2e);font-size:24px}
+.lab.bonus .t{position:absolute;top:50%;left:calc(100% - 6px);transform:translateY(-50%);display:none}
+.lab.bonus.locked .n{background:linear-gradient(160deg,#c8d3dd,#98a8b6)}
+.lab.bonus.locked .n::after{content:"🔒";font-size:15px;margin-left:5px}
+.lab.bonus:not(.locked) .n{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,201,77,.35),0 4px 10px rgba(36,68,94,.28)}}
+#top{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 14px;pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:18px;padding:8px 14px;box-shadow:0 4px 14px rgba(36,68,94,.15)}
+.brand .logo{font-size:26px;line-height:1}
+.brand b{display:block;font-size:17px;line-height:1.1}
+.brand small{color:var(--sub);font-size:12px}
+.prog{flex:1;max-width:420px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:18px;padding:8px 14px;box-shadow:0 4px 14px rgba(36,68,94,.15)}
+.prog .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:5px}
+.bar{height:10px;border-radius:6px;background:#dcebf6;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#58d79c,#35c27f);border-radius:6px;transition:width .5s}
+.tools{margin-left:auto;display:flex;gap:8px}
+.tbtn{font-family:var(--font);font-weight:600;font-size:14px;color:var(--ink);background:rgba(255,255,255,.92);border:0;border-radius:16px;padding:10px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(36,68,94,.15);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tbtn:hover{background:#fff;transform:translateY(-1px)}
+.tbtn em{font-style:normal;background:var(--red);color:#fff;border-radius:10px;min-width:20px;padding:0 6px;font-size:12px;line-height:20px;text-align:center}
+.tbtn em.zero{background:#9db3c5}
+#hint{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.82);border-radius:14px;padding:6px 14px;font-size:13px;color:var(--sub);pointer-events:none;white-space:nowrap;transition:opacity .4s}
+#toast{position:fixed;left:50%;top:92px;transform:translate(-50%,-14px);z-index:60;background:#24445e;color:#fff;border-radius:16px;padding:12px 20px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#loading{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(180deg,#86caf4,#e3f5ff);font-size:20px;font-weight:600;text-align:center;padding:20px;transition:opacity .5s}
+#loading.gone{opacity:0;pointer-events:none}
+/* ---- 彈窗 ---- */
+#overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+#overlay.show{display:flex;animation:fade .25s}
+#overlay.dim{background:rgba(26,52,76,.45)}
+#overlay.sheet{align-items:flex-end;padding:0 0 10px;pointer-events:none}
+#overlay.sheet .card{pointer-events:auto}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:translateY(16px) scale(.97);opacity:0}}
+.card{width:min(800px,100%);max-height:min(92vh,100%);display:flex;flex-direction:column;background:var(--card);border-radius:26px;box-shadow:0 20px 60px rgba(20,40,60,.38);overflow:hidden;animation:pop .3s;-webkit-user-select:text;user-select:text}
+.card.small{width:min(560px,100%)}
+.chead{padding:14px 22px;color:#fff;background:repeating-linear-gradient(135deg,#e8505b 0 18px,#f0707a 18px 36px);display:flex;align-items:center;gap:12px}
+.chead.green{background:repeating-linear-gradient(135deg,#2fae72 0 18px,#43c585 18px 36px)}
+.chead.blue{background:repeating-linear-gradient(135deg,#3a8fd0 0 18px,#54a6e0 18px 36px)}
+.chead.gold{background:repeating-linear-gradient(135deg,#f0a21d 0 18px,#ffb83d 18px 36px)}
+.lvbadge{background:#fff;color:#e8505b;font-weight:700;border-radius:14px;padding:4px 12px;font-size:16px;white-space:nowrap}
+.chead.green .lvbadge{color:#2fae72}.chead.blue .lvbadge{color:#3a8fd0}.chead.gold .lvbadge{color:#d98a10}
+.chead h2{margin:0;font-size:19px;line-height:1.25;flex:1}
+.chead small{display:block;font-weight:500;opacity:.92;font-size:13px;margin-top:2px}
+.cbody{padding:16px 22px;overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
+.cfoot{padding:12px 22px;border-top:2px dashed var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff}
+.btn{font-family:var(--font);font-weight:700;font-size:16px;border:0;border-radius:16px;padding:11px 22px;cursor:pointer;color:#fff;background:linear-gradient(160deg,#58b8ee,#3a8fd0);box-shadow:0 4px 0 #2b73ab;transition:.1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #2b73ab}
+.btn.red{background:linear-gradient(160deg,#ff7a85,#e8505b);box-shadow:0 4px 0 #b83a45}
+.btn.green{background:linear-gradient(160deg,#58d79c,#2fae72);box-shadow:0 4px 0 #1f8a58}
+.btn.gold{background:linear-gradient(160deg,#ffd75e,#ff9f2e);box-shadow:0 4px 0 #cf7b14}
+.btn.ghost{background:#eef5fb;color:var(--ink);box-shadow:0 4px 0 #cbdceb}
+.btn[disabled]{opacity:.45;cursor:default}
+.spacer{flex:1}
+.bank{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;padding:10px 12px;background:#eef7fd;border-radius:16px;border:2px solid var(--line)}
+.bank .lbl{width:100%;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.chip{background:#fff;border:2px solid #b9dcf3;border-radius:12px;padding:3px 11px;font-weight:600;font-size:15px;transition:.2s}
+.chip.used{opacity:.4;text-decoration:line-through;background:#f1f5f8}
+.passage p{margin:0 0 12px;line-height:2.35;font-size:17px;font-weight:500}
+select.blank{font-family:var(--font);font-size:15px;font-weight:700;color:var(--ink);background:#f1faff;border:2px dashed #7cc0ea;border-radius:12px;padding:3px 24px 3px 8px;margin:0 2px;min-width:104px;appearance:none;-webkit-appearance:none;cursor:pointer;
+background-image:linear-gradient(45deg,transparent 50%,#5aa7d6 50%),linear-gradient(135deg,#5aa7d6 50%,transparent 50%);background-position:calc(100% - 13px) 55%,calc(100% - 8px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+select.blank.filled{border-style:solid;background-color:#fff}
+select.blank.ok{background-color:#d8f7e7;border:2px solid var(--green);color:#16784b}
+select.blank.bad{background-color:#ffe1e1;border:2px solid #e5484d;color:#b32a30}
+select.blank:disabled{opacity:1;cursor:default}
+.res{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.res .sc{background:var(--ink);color:#fff;border-radius:14px;padding:4px 14px}
+.res.perfect .sc{background:var(--green)}
+.msg{font-size:14px;font-weight:600;color:#c2423d}
+.sum{margin-top:14px;border-top:2px dashed var(--line);padding-top:14px;animation:pop .35s}
+.sum h3{margin:14px 0 8px;font-size:16px}
+.sum p{line-height:1.85;font-size:15.5px;margin:0;background:#fff7e0;border-radius:14px;padding:10px 14px}
+table.vt{width:100%;border-collapse:collapse;font-size:15px;border-radius:12px;overflow:hidden}
+table.vt th{background:#dff0fb;text-align:left;padding:6px 10px;font-size:13px}
+table.vt td{padding:6px 10px;border-bottom:1px solid #e5f0f8;vertical-align:top}
+table.vt tr.wr td{background:#fff0f0}
+table.vt td:first-child{white-space:nowrap;color:var(--sub);width:1%}
+table.vt td b{color:#1f6fa8}
+.muted{color:var(--sub);font-size:13px;margin-top:8px}
+/* 加分關 */
+.qtag{background:#fff;color:#d98a10;border-radius:14px;padding:3px 12px;font-weight:700;font-size:14px}
+.qprog{height:8px;border-radius:5px;background:rgba(255,255,255,.4);overflow:hidden;flex:1;max-width:220px}
+.qprog i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.qtext{font-size:19px;line-height:1.7;font-weight:600;margin:4px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font-family:var(--font);font-size:16px;font-weight:600;text-align:left;border:2px solid #b9dcf3;background:#fff;border-radius:16px;padding:11px 14px;cursor:pointer;color:var(--ink);transition:.15s}
+.opt b{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:#e3f1fb;margin-right:8px;font-size:13px}
+.opt:hover:not([disabled]){border-color:#5aa7d6;transform:translateY(-1px)}
+.opt.right{background:#d8f7e7;border-color:var(--green)}
+.opt.wrong{background:#ffe1e1;border-color:#e5484d}
+.opt[disabled]{cursor:default}
+.expl{margin-top:12px;background:#fff7e0;border-radius:14px;padding:10px 14px;line-height:1.75;font-size:15px;animation:pop .3s}
+.expl .tt{font-weight:700;margin-bottom:2px}
+/* 錯題本與結算 */
+.nl-item{border:2px solid #f3d3d5;background:#fff8f8;border-radius:16px;padding:10px 14px;margin-bottom:10px;line-height:1.8;font-size:15.5px}
+.nl-item .src{font-size:12px;font-weight:700;color:#c2423d;margin-bottom:2px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.nl-item del{color:#c2423d;background:#ffe1e1;border-radius:6px;padding:0 5px}
+.nl-item ins{text-decoration:none;color:#16784b;background:#d8f7e7;border-radius:6px;padding:0 5px;font-weight:700}
+.nl-item .zh{font-size:14px;color:var(--sub)}
+.nl-empty{text-align:center;padding:28px 10px;font-size:18px;font-weight:600;color:var(--sub);line-height:1.8}
+.mini{font-family:var(--font);font-size:12px;font-weight:700;border:0;border-radius:10px;padding:4px 10px;background:#e3f1fb;color:#2b73ab;cursor:pointer}
+.rs-top{text-align:center;padding:6px 0 10px}
+.rs-top .big{font-size:56px;font-weight:700;line-height:1;color:#e8505b}
+.rs-top .big small{font-size:24px;color:var(--sub)}
+.rs-top .stars{font-size:30px;margin:4px 0;letter-spacing:4px}
+.rs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.rs-grid div{background:#eef7fd;border-radius:14px;padding:8px;text-align:center;font-size:13px;color:var(--sub)}
+.rs-grid b{display:block;font-size:22px;color:var(--ink)}
+.help li{margin:6px 0;line-height:1.7}
+@media (max-width:720px){
+  .hide-s{display:none}
+  #top{flex-wrap:wrap;gap:4px 8px;padding:6px 10px}
+  .brand{padding:4px 10px}.brand small{display:none}.brand b{font-size:15px}.brand .logo{font-size:22px}
+  .tools{margin-left:auto}.tbtn{padding:8px 10px;font-size:13px}
+  .prog{order:3;flex:1 1 100%;max-width:none;padding:3px 12px;border-radius:14px}.prog .row{margin-bottom:3px;font-size:13px}.bar{height:8px}
+  .lab .n{width:36px;height:36px;font-size:18px}
+  .passage p{font-size:16px;line-height:2.25}.opts{grid-template-columns:1fr}
+  .chead{padding:12px 14px}.chead h2{font-size:16px}.cbody{padding:12px 14px}.cfoot{padding:10px 14px}.qtext{font-size:17px}
+  #hint{font-size:12px;bottom:6px}
+  select.blank{min-width:90px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+<header id="top">
+  <div class="brand"><span class="logo">❄️</span><div><b>Winter Wonderland</b><small>雪景村莊・期末考複習</small></div></div>
+  <div class="prog"><div class="row"><span id="progText">已完成 0 / 10</span><span id="scoreText">0 分</span></div><div class="bar"><i id="progFill"></i></div></div>
+  <div class="tools">
+    <button class="tbtn" id="btnNaughty" title="Santa's Naughty List">🎅 <span class="hide-s">Naughty List</span> <em id="nlCount" class="zero">0</em></button>
+    <button class="tbtn" id="btnResult" style="display:none">🏆 結算</button>
+    <button class="tbtn" id="btnHelp">？</button>
+  </div>
+</header>
+<div id="hint">拖曳旋轉視角　•　滾輪／雙指縮放　•　點選建築開始闖關</div>
+<div id="toast"></div>
+<div id="overlay"></div>
+<div id="loading">❄️ 雪景村莊載入中…<br><small id="loadMsg" style="font-weight:500;font-size:14px">需要連上網路載入 3D 元件</small></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="document.getElementById('loadMsg').textContent='無法載入 3D 元件（Three.js），請確認網路後重新整理'"></script>
+<script>
+/* ===== 試算表連動設定：貼上 Apps Script 網頁應用程式網址（結尾是 /exec）。留空 = 不記錄、不要求輸入姓名 ===== */
+const SHEET_CONFIG = { url: 'https://script.google.com/macros/s/AKfycby2OTDDMuVk8PdK9qv3CwImr2cUw9-jkl756rdRwHWoa78QMXcXZst_Ff9-eDjk0Fc/exec' };
+/* =====================================================================
+   題目資料區：LEVELS（10 篇文意選填）與 FINAL（最後加分關：單字 16 + 文法 8）
+   場景與邏輯程式都不依賴題目內容，日後只要替換這兩個常數即可。
+
+   LEVELS[i]
+     title    文章標題（英文）          zhTitle  中文標題
+     unit     單元
+     text     文章，空格用 [[1]] ~ [[8]] 表示，段落用空行分開
+     bank     選項庫（依字母排序；只顯示英文，zh 只在作答後的摘要用；d:true = 干擾項）
+     answers  8 個答案（對應 bank 的 w）
+     summary  中文摘要（作答後顯示）
+     phrases  重點片語 [英文, 中文]
+
+   FINAL.vocab[i] / FINAL.grammar[i]
+     q 題目（空格用 ______）  opts 四個選項  ans 正確選項的索引(0-3)
+     zh / point 解釋文字（作答後顯示）
+   ===================================================================== */
+const LEVELS = [
+  {
+    title: "The Story of Perseus and Medusa",
+    zhTitle: "柏修斯與梅杜莎的傳說",
+    unit: "Unit 1 大師名作選",
+    text: `Even before Perseus was born, a prophecy had terrified his grandfather, King Acrisius of Argos. An oracle [[1]] the king that his own grandson would one day kill him. To escape this fate, Acrisius locked his daughter Danaë in a tower. Zeus, however, found a way in, and Danaë gave birth to a half-god boy named Perseus. Learning of the baby, the king grew [[2]], locked mother and son in a wooden box, and threw it into the sea. They drifted to the island of Seriphos, where a fisherman gave them a home.
+
+Years later, the island's cruel and [[3]] ruler wanted to marry Danaë, but Perseus refused to allow it. To get rid of him, the ruler sent the young man to bring back the head of Medusa, a monster with snakes instead of hair. Her [[4]] could turn anyone into stone, so the [[5]] looked impossible. Luckily, the goddess Athena gave Perseus a shiny shield, a sword, and winged shoes. He [[6]] into the cave while Medusa slept, used the shield as a mirror, and cut off her head with one [[7]] strike. On the way home, he found Andromeda chained to a rock as an offering for a sea monster, and he [[8]] the beast into stone with Medusa's head.
+
+Perseus later punished the king and freed his mother. Yet fate was not finished with him. At a sports event in Larissa, his discus veered off course and killed an old man in the crowd.`,
+    bank: [
+      { w: "athletics", zh: "田徑運動", d: true },
+      { w: "crept", zh: "躡手躡腳地走 (creep 過去式)" },
+      { w: "furious", zh: "大發雷霆的" },
+      { w: "gaze", zh: "凝視 (n.)" },
+      { w: "pregnant", zh: "懷孕的", d: true },
+      { w: "swift", zh: "迅速的" },
+      { w: "task", zh: "任務" },
+      { w: "transformed", zh: "使轉變 (transform v.)" },
+      { w: "warned", zh: "警告 (warn v.)" },
+      { w: "wicked", zh: "邪惡的" }
+    ],
+    answers: ["warned", "furious", "wicked", "gaze", "task", "crept", "swift", "transformed"],
+    summary: "柏修斯出生前，祖父阿爾戈斯國王因神諭預言「孫子會殺死自己」，把女兒達娜厄關進高塔；宙斯仍讓她生下柏修斯，國王大怒，把母子放進木箱丟入大海。母子漂到小島，長大後的柏修斯被殘忍的統治者派去取梅杜莎的頭。他靠雅典娜送的盾牌、劍與飛鞋，趁梅杜莎熟睡時潛入洞穴，用盾牌當鏡子砍下她的頭，回程還用梅杜莎的頭把海怪變成石頭、救了安朵美達。最後，命運仍沒放過他：一次運動賽事中，他的鐵餅偏離方向，意外擊斃觀眾席上的一位老人。",
+    phrases: [
+      ["give birth to", "生下（孩子）"],
+      ["get rid of", "擺脫、除掉"],
+      ["turn ... into stone", "把……變成石頭"],
+      ["drift to", "漂流到"],
+      ["cut off", "砍下、切斷"]
+    ]
+  },
+  {
+    title: "Sweet Sayings: Fun Apple Idioms",
+    zhTitle: "有趣的蘋果慣用語",
+    unit: "Unit 4 英語好好玩",
+    text: `When people hear the word apple, most of them picture a sweet, crunchy fruit. Yet apples also appear in many lively English expressions. New York City's famous [[1]], the Big Apple, is one example. It became popular in the 1970s thanks to a [[2]] designed to attract tourists.
+
+Some apple idioms are about love and health. If you are the apple of someone's eye, you are extremely precious to that person, like a son who means more to his mother than anyone else. "An apple a day keeps the doctor away" suggests that fresh, healthy food makes your body stronger. Of course, one apple cannot [[3]] that you will never get sick, but eating well may mean fewer visits to the doctor.
+
+Other idioms deal with differences, trouble, and pride. To compare apples and oranges is to [[4]] two things that seem alike but are completely different. A smartphone and a laptop, for example, are both electronic devices, yet they serve different [[5]]. A bad apple is someone in a group who stirs up trouble for everyone else. The phrase comes from a barrel of apples, where one rotten apple can [[6]] all the good ones nearby. Finally, "How do you like them apples?" is a [[7]] way of asking, "What do you think of that?" People say it after winning an argument, and they may be [[8]] someone who doubted them.
+
+With so many expressions, one small fruit can describe almost any situation.`,
+    bank: [
+      { w: "campaign", zh: "(社會/商業)活動" },
+      { w: "carve", zh: "雕刻", d: true },
+      { w: "glide", zh: "滑翔", d: true },
+      { w: "guarantee", zh: "保證 (v.)" },
+      { w: "judge", zh: "判斷、評斷" },
+      { w: "nickname", zh: "綽號" },
+      { w: "playful", zh: "帶調侃語氣的" },
+      { w: "purposes", zh: "目的 (purpose 複數)" },
+      { w: "spoil", zh: "使變質、破壞" },
+      { w: "teasing", zh: "取笑 (tease v.)" }
+    ],
+    answers: ["nickname", "campaign", "guarantee", "judge", "purposes", "spoil", "playful", "teasing"],
+    summary: "蘋果不只是水果，也出現在許多生動的英文慣用語裡：紐約的綽號 Big Apple 在 1970 年代因一場觀光宣傳活動而流行；the apple of someone's eye 指「掌上明珠」；An apple a day keeps the doctor away 表示吃得健康讓身體更強壯，但不能保證不生病；compare apples and oranges 是拿兩件完全不同的東西比較；a bad apple 就像一顆爛蘋果會破壞整桶蘋果，比喻害群之馬；How do you like them apples? 則是贏了辯論後帶著調侃、取笑對方的說法。",
+    phrases: [
+      ["the apple of someone's eye", "某人的掌上明珠"],
+      ["An apple a day keeps the doctor away", "一天一蘋果，醫生遠離我"],
+      ["compare apples and oranges", "拿不能相比的東西比較"],
+      ["a bad apple", "害群之馬"],
+      ["stir up trouble", "惹麻煩、製造事端"],
+      ["serve different purposes", "有不同的用途"]
+    ]
+  },
+  {
+    title: "Gracie Abrams: When Private Feelings Become Songs",
+    zhTitle: "葛蕾西：把內心感受寫成歌",
+    unit: "Unit 6 焦點人物",
+    text: `Many young listeners feel that Gracie Abrams puts their own thoughts into songs. She writes about heartbreak, friendship, and growing up, turning moments that seem too [[1]] to notice into lyrics that read like pages from a diary. Abrams grew up in Los Angeles, where her father was a filmmaker and her mother a television producer. Music, however, became her own way to express herself. As a teenager, she wrote lyrics, played piano, and recorded alone in her bedroom. When she posted songs online, people noticed. Instead of sounding like carefully produced pop, they felt honest and [[2]], almost like a secret.
+
+After signing with Interscope Records in 2019, she [[3]] two EPs and then her first full album, Good Riddance, in 2023. Her [[4]] kept growing, but the heart of her music stayed the same. In 2024, her second album sounded fuller, and its words still centered on [[5]] and the ups and downs of becoming an adult. It reached No. 2 on the Billboard 200, and she soon sang on bigger stages for crowds of thousands.
+
+As Abrams grew as an artist, her music changed with her. Over time, she became comfortable [[6]] different sounds, and her recent releases are more [[7]], with stronger, catchier beats. Even so, she has kept the honest, personal style that made her special. Her third album debuted at No. 1 in July 2026. Her story shows that a quiet voice can be just as [[8]] as a huge one.`,
+    bank: [
+      { w: "audience", zh: "聽眾、觀眾" },
+      { w: "cardboard", zh: "硬紙板", d: true },
+      { w: "energetic", zh: "充滿活力的" },
+      { w: "exploring", zh: "探索 (explore v.)" },
+      { w: "intimate", zh: "私密的、親密的" },
+      { w: "ordinary", zh: "平凡的" },
+      { w: "powerful", zh: "強而有力的" },
+      { w: "relationships", zh: "關係 (relationship 複數)" },
+      { w: "released", zh: "發行 (release v.)" },
+      { w: "spin", zh: "快速旋轉", d: true }
+    ],
+    answers: ["ordinary", "intimate", "released", "audience", "relationships", "exploring", "energetic", "powerful"],
+    summary: "葛蕾西·亞伯拉姆斯把心碎、友情與成長的心情，寫成像日記一樣的歌詞，讓許多年輕聽眾覺得歌曲說出了自己的想法。她在洛杉磯長大，青少年時期在房間裡自己寫詞、彈琴、錄音，上傳網路後因為聽起來真誠又私密而受到注意。2019 年簽約後，她陸續發行 EP 與專輯，聽眾愈來愈多，但音樂核心不變，仍圍繞著人際關係與成長的起伏。隨著她成長，音樂也嘗試新的聲音、變得更有活力；她的故事證明，安靜的聲音一樣可以很有力量。",
+    phrases: [
+      ["put ... into songs", "把……寫進歌裡"],
+      ["grow up", "長大"],
+      ["sign with", "與（唱片公司）簽約"],
+      ["center on", "以……為中心"],
+      ["the ups and downs of", "……的高低起伏"],
+      ["be comfortable -ing", "對……感到自在"],
+      ["debut at No. 1", "首次登上第一名"]
+    ]
+  },
+  {
+    title: "December in the Capital of Christmas",
+    zhTitle: "十二月，走進聖誕之都",
+    unit: "Unit 7 旅遊好去處",
+    text: `Strasbourg, in eastern France, feels unlike any other French city. For centuries, both French and German traditions have [[1]] its architecture, food, and customs. In the weeks before Christmas, twinkling lights, beautiful decorations, and cheerful music [[2]] the streets, and the city becomes one of Europe's most festive destinations.
+
+The main [[3]] takes place at the Christkindelsmärik, France's oldest Christmas market, which first opened in 1570. Today about a dozen markets are [[4]] across the center, where wooden stalls offer handmade gifts and hot food. Try tarte flambée, a thin flatbread topped with cream, onions, and bacon, then finish with Alsatian cookies. A giant tree in Place Kléber gets a new theme every year, and in the evening the square lights up for a short music and light show. It is easy to see why Strasbourg calls itself the [[5]] of Christmas.
+
+Yet the city's [[6]] does not end when the markets close, since the old town is just as lovely. Strasbourg Cathedral, with its tall Gothic spire, is impossible to miss. Every day at half past noon, crowds gather to watch the astronomical clock, whose moving figures have [[7]] audiences since the 1840s. A short walk away is La Petite France, the prettiest neighborhood in town, with quiet canals, half-timbered houses, and flower-filled balconies. Instead of rushing from one sight to the next, take your time and [[8]] the narrow streets. The lights come down in January, but the city offers plenty of reasons to come back.`,
+    bank: [
+      { w: "appeal", zh: "吸引力" },
+      { w: "capital", zh: "(某領域的)中心；首都" },
+      { w: "celebration", zh: "慶典" },
+      { w: "entertained", zh: "提供娛樂 (entertain v.)" },
+      { w: "fascinate", zh: "使著迷", d: true },
+      { w: "fill", zh: "充滿、擠滿" },
+      { w: "shaped", zh: "塑造、形塑 (shape v.)" },
+      { w: "spread", zh: "散布 (be spread across)" },
+      { w: "upward", zh: "向上地", d: true },
+      { w: "wander", zh: "閒逛、漫步" }
+    ],
+    answers: ["shaped", "fill", "celebration", "spread", "capital", "appeal", "entertained", "wander"],
+    summary: "法國東部的史特拉斯堡融合了法國與德國的傳統，深深影響了當地的建築、美食與習俗。聖誕節前，燈飾、裝飾與歡樂的音樂充滿街道，使它成為歐洲最有節慶氣氛的城市之一，也自稱「聖誕之都」。主要慶典在創立於 1570 年的法國最古老聖誕市集，市中心約有十幾個市集，可以品嚐火焰薄餅與阿爾薩斯餅乾。市集之外，大教堂、天文鐘與小法國區也很迷人，建議慢慢閒逛、細細欣賞，一月燈飾撤下後，這座城市仍有許多值得再訪的理由。",
+    phrases: [
+      ["shape", "塑造、影響"],
+      ["take place", "舉行、發生"],
+      ["be spread across", "散布於"],
+      ["light up", "亮起來、照亮"],
+      ["impossible to miss", "想不注意到都難"],
+      ["instead of + V-ing", "而不是……"],
+      ["take your time", "慢慢來"],
+      ["plenty of reasons to", "有很多理由去……"]
+    ]
+  },
+  {
+    title: "The Wright Brothers: Learning to Fly",
+    zhTitle: "萊特兄弟：學會飛行",
+    unit: "Unit 8 科技與發明",
+    text: `On a cold December morning in 1903, a wooden machine [[1]] from the windy sands near Kitty Hawk, North Carolina. It stayed in the air for twelve seconds and covered just under 37 meters. This was the first controlled flight of a powered airplane. Orville Wright was at the controls while his brother Wilbur watched from the ground.
+
+Before becoming famous, the brothers built and repaired bicycles in Ohio. Fascinated by human flight, they read about earlier experiments. Others had glided through the air, but no one had found an [[2]] way to control an aircraft, so the brothers accepted the challenge. In 1899, Wilbur [[3]] an empty cardboard box and realized that a wing could be bent the same way to tip a plane left or right. Their early gliders still performed poorly, so they built a small wind tunnel and tested about 200 wing shapes. They learned that some earlier data were [[4]] and that long, narrow wings worked best. One problem still [[5]]: bending one wingtip created drag that pulled the plane the wrong way. A movable rudder solved it, and their 1902 glider became the first aircraft a pilot could fully control.
+
+Next came power. Since no company sold a light engine, Charlie Taylor, a [[6]] in their shop, built one in six weeks. On December 17, 1903, years of work finally [[7]]. Orville lay flat on the lower wing as the engine [[8]] and the Flyer climbed into the freezing wind.`,
+    bank: [
+      { w: "cardiovascular", zh: "心血管的", d: true },
+      { w: "effective", zh: "有效的" },
+      { w: "inaccurate", zh: "不準確的" },
+      { w: "mechanic", zh: "技師" },
+      { w: "paid off", zh: "獲得回報 (pay off)" },
+      { w: "protective", zh: "保護的", d: true },
+      { w: "remained", zh: "仍然存在 (remain v.)" },
+      { w: "roared", zh: "發出轟鳴 (roar v.)" },
+      { w: "rose", zh: "上升、升起 (rise 過去式)" },
+      { w: "twisted", zh: "扭動 (twist v.)" }
+    ],
+    answers: ["rose", "effective", "twisted", "inaccurate", "remained", "mechanic", "paid off", "roared"],
+    summary: "1903 年 12 月一個寒冷的早晨，萊特兄弟的木製飛機在北卡羅來納州基蒂霍克升空，飛行 12 秒、不到 37 公尺，是第一次有動力、可操控的飛行。兄弟倆原本在俄亥俄州修理自行車，因為著迷於飛行而研究前人實驗。威爾伯看著空紙盒得到靈感，發現機翼可以扭曲來讓飛機左右傾斜；他們還建造風洞測試約 200 種機翼，發現先前的資料並不準確。方向舵解決了拖曳問題後，他們又請技師查理·泰勒六週內打造出輕型引擎，多年努力終於有了回報，飛行者號在寒風中升空。",
+    phrases: [
+      ["at the controls", "操縱著（飛機）"],
+      ["be fascinated by", "對……著迷"],
+      ["accept the challenge", "接受挑戰"],
+      ["tip left or right", "向左或向右傾斜"],
+      ["wind tunnel", "風洞"],
+      ["pay off", "獲得回報、成功"],
+      ["lie flat", "平躺"]
+    ]
+  },
+  {
+    title: "Light Up the Sky: Chiang Mai in November",
+    zhTitle: "點亮夜空：十一月的清邁",
+    unit: "Unit 11 旅遊好去處",
+    text: `Chiang Mai lies in the mountains of northern Thailand and was once the heart of the ancient Lanna Kingdom. Visitors come for its temples, street markets, and a peaceful [[1]] that feels nothing like Bangkok's. November is an especially good time to go, since the rainy season is over and the cool weather makes long walks easy.
+
+Begin in the old city, which is surrounded by a brick wall and a wide moat. Wat Chedi Luang, a fourteenth-century temple, lost part of its stone towers in an earthquake but still looks impressive. Nearby, Wat Phra Singh is better [[2]], and its golden roofs and carved woodwork are [[3]] of Lanna style. On Sunday evenings, [[4]] night markets fill the streets with food stalls and handmade goods. Be sure to try khao soi, a rich coconut curry noodle soup topped with crispy noodles.
+
+The Yi Peng Lantern Festival promises a truly [[5]] experience. When the full moon of the second Lanna month arrives, thousands of paper lanterns rise into the sky. People release them with wishes, and many believe the lanterns also take bad luck away. Watching the [[6]] lights float upward is something few visitors forget.
+
+The next morning, climb 309 steps to Wat Phra That Doi Suthep, where colorful naga statues stand as mythical snake-like [[7]]. According to [[8]], a white elephant carried a holy relic up the mountain and stopped at the spot where the temple now stands. The view from the top makes every step worthwhile.`,
+    bank: [
+      { w: "atmosphere", zh: "氣氛、氛圍" },
+      { w: "glowing", zh: "發光的" },
+      { w: "guardians", zh: "守護者 (guardian 複數)" },
+      { w: "leftover", zh: "剩餘食物", d: true },
+      { w: "legend", zh: "傳說" },
+      { w: "memorable", zh: "令人難忘的" },
+      { w: "numerous", zh: "許多的" },
+      { w: "preserved", zh: "保存 (preserve v.)" },
+      { w: "strain", zh: "負擔、壓力", d: true },
+      { w: "typical", zh: "典型的 (be typical of)" }
+    ],
+    answers: ["atmosphere", "preserved", "typical", "numerous", "memorable", "glowing", "guardians", "legend"],
+    summary: "清邁位於泰國北部山區，曾是古老蘭納王國的中心，以寺廟、街頭市集與寧靜的氛圍吸引旅客；十一月雨季結束、天氣涼爽，最適合漫步。古城被磚牆與護城河環繞，帕辛寺保存得相當完整，金色屋頂與木雕是蘭納風格的典型。週日夜晚有許多夜市，別忘了嚐嚐椰奶咖哩麵 khao soi。水燈節（Yi Peng）滿月時，成千上萬的紙燈籠升空，人們許願並相信燈籠會帶走厄運，發光的燈海令人難忘。隔天爬 309 階到素帖寺，那裡的那伽雕像是蛇形守護者，根據傳說，白象馱著聖物上山並停在現今寺廟的位置。",
+    phrases: [
+      ["be surrounded by", "被……環繞"],
+      ["be typical of", "是……的典型代表"],
+      ["take ... away", "帶走……"],
+      ["float upward", "向上飄"],
+      ["according to legend", "根據傳說"],
+      ["worthwhile", "值得的"],
+      ["rainy season", "雨季"]
+    ]
+  },
+  {
+    title: "Move Over, Santa: Other Winter Legends You Should Know",
+    zhTitle: "聖誕老人讓一讓：你不可不知的冬日傳奇人物",
+    unit: "Unit 11 文化大觀園",
+    text: `Santa Claus may be the best-known winter visitor, but he is far from the only one. Around the world, some seasonal figures [[1]] bad children, while others bring gifts.
+
+In Austria and the Alpine regions, children know Krampus, a monster with horns, fur, and a long tongue. He appears on December 5, and instead of giving presents, he uses a sack or basket on his back to carry off [[2]] children.
+
+In Iceland, legend says thirteen brothers called the Yule Lads come down from the mountains every December to play tricks. Each has an unusual name, such as Spoon-Licker or Door-Slammer, based on his favorite trick. Starting thirteen nights before Christmas, children leave a shoe by the window, and one Lad visits each night. Children who behave well find a gift inside, but those who misbehave may receive a rotten potato.
+
+In Russia and other parts of eastern Europe, children wait [[3]] for Ded Moroz, whose name means "Grandfather Frost." Wearing a long coat and carrying a [[4]], he rides in a sleigh pulled by three fast horses. On New Year's Eve, he visits homes with his granddaughter and [[5]] presents.
+
+In Italy, children await La Befana, a friendly old woman who flies on a broomstick on January 5. She leaves toys or candy for [[6]] children, but for those who have behaved badly, she leaves pieces of [[7]] instead. These figures are part of traditions [[8]] through generations.`,
+    bank: [
+      { w: "coal", zh: "煤" },
+      { w: "core", zh: "核心肌群", d: true },
+      { w: "eagerly", zh: "急切地" },
+      { w: "frighten", zh: "使害怕" },
+      { w: "hands out", zh: "分發 (hand out)" },
+      { w: "naughty", zh: "頑皮的" },
+      { w: "obedient", zh: "聽話的" },
+      { w: "passed down", zh: "代代相傳 (pass down)" },
+      { w: "slash", zh: "大幅削減", d: true },
+      { w: "staff", zh: "手杖、權杖" }
+    ],
+    answers: ["frighten", "naughty", "eagerly", "staff", "hands out", "obedient", "coal", "passed down"],
+    summary: "聖誕老人不是唯一的冬日訪客：世界各地的傳說人物有的送禮、有的嚇唬壞孩子。奧地利一帶的 Krampus 是長角、有毛的怪物，會用背上的大袋子帶走頑皮的小孩；冰島的 13 位 Yule Lads 在聖誕節前十三晚輪流來訪、惡作劇，乖孩子的鞋子裡會有禮物，不乖的則可能拿到腐爛的馬鈴薯；俄羅斯的嚴寒老人 Ded Moroz 拿著權杖、坐著三匹馬拉的雪橇，在跨年夜發禮物；義大利的 La Befana 騎掃帚，給乖孩子玩具和糖果，給壞孩子的卻是煤炭。這些傳統都是代代相傳下來的。",
+    phrases: [
+      ["carry off", "帶走、擄走"],
+      ["play tricks", "惡作劇"],
+      ["behave well / misbehave", "行為良好 / 行為不當"],
+      ["wait eagerly for", "急切地等待"],
+      ["hand out", "分發"],
+      ["be passed down", "被代代相傳"],
+      ["far from", "遠非、絕不是"]
+    ]
+  },
+  {
+    title: "Boxing Day: The Second Christmas",
+    zhTitle: "節禮日：第二個聖誕節",
+    unit: "Unit 12 節慶起源",
+    text: `December 25 gets most of the attention, but in many countries the holiday season lasts one more day. Boxing Day arrives on the 26th, bringing food, shopping, sports, and family time. [[1]] its name, it has nothing to do with fighting; its roots lie in [[2]]. The custom began in Britain, though its exact origins are unclear. One popular theory says the name comes from wooden boxes once used to collect gifts and donations for people in need. December 26 is also St. Stephen's Day, a Christian feast traditionally [[3]] with charity. Today the day is celebrated mainly in Commonwealth countries such as the United Kingdom, Canada, Australia, and New Zealand. Long ago, employers handed out gifts or money to workers, and families gathered to finish the Christmas leftovers. Although the holiday has [[4]] a great deal since then, its spirit of giving and being together remains.
+
+For many people today, Boxing Day means shopping. In several countries it is one of the biggest sales days of the year, with stores [[5]] prices on everything from electronics to clothing. Some [[6]] hunters even line up before sunrise, hoping to grab the best deals, while elsewhere sales [[7]] on for several days. Not everyone joins the rush, though. In parts of Canada, certain stores stay closed so employees can be with their families. Sports fans have their own tradition as well. In England, football matches and horse racing draw [[8]] crowds, and rugby, cricket, and ice hockey attract fans worldwide.`,
+    bank: [
+      { w: "associated", zh: "使有關聯 (be associated with)" },
+      { w: "bargain", zh: "便宜貨" },
+      { w: "despite", zh: "儘管 (prep.)" },
+      { w: "evolved", zh: "逐漸演變 (evolve v.)" },
+      { w: "generosity", zh: "慷慨" },
+      { w: "impact", zh: "衝擊", d: true },
+      { w: "massive", zh: "巨大的、大量的" },
+      { w: "research", zh: "研究", d: true },
+      { w: "slashing", zh: "大幅削減 (slash v.)" },
+      { w: "stretch", zh: "(時間)持續、延續" }
+    ],
+    answers: ["despite", "generosity", "associated", "evolved", "slashing", "bargain", "stretch", "massive"],
+    summary: "節禮日在 12 月 26 日，是許多國家聖誕節後多出的一天，有美食、購物、運動與家人時光。雖然名字有 boxing，但與打拳無關，它源自「慷慨」：一說是過去用木箱收集禮物與捐款給需要幫助的人，12 月 26 日也是聖史蒂芬日，傳統上與慈善有關；過去雇主還會送禮物或錢給員工。今天它主要在英國、加拿大、澳洲、紐西蘭等大英國協國家慶祝，節日已大幅演變，但分享與團聚的精神不變。現代的節禮日是大特賣日，從電子產品到衣服都大降價，撿便宜的人甚至天亮前排隊；也有商店選擇歇業讓員工陪家人，英格蘭的足球與賽馬則吸引大批人潮。",
+    phrases: [
+      ["despite + N", "儘管（介系詞）"],
+      ["roots lie in", "根源在於"],
+      ["be associated with", "與……有關聯"],
+      ["in need", "需要幫助的"],
+      ["hand out", "分發"],
+      ["slash prices", "大砍價格"],
+      ["line up", "排隊"],
+      ["draw massive crowds", "吸引大批人潮"]
+    ]
+  },
+  {
+    title: "Four Ways to Stay Fit Without Jogging",
+    zhTitle: "四種不用慢跑也能維持體能的方法",
+    unit: "Unit 13 健康生活",
+    text: `Jogging is a simple and popular way to build fitness, but it does not suit everybody. Fortunately, several alternatives offer many of the same [[1]] while putting less strain on the body.
+
+The first is slow jogging, also called niko niko running, developed by Professor Hiroaki Tanaka of Fukuoka University. Runners move at a [[2]] slow enough to hold a conversation, landing on the ball of the foot with short, quick steps. Although it feels only slightly faster than walking, it burns twice as many calories and puts minimal stress on the [[3]].
+
+Next is rucking, which [[4]] walking with a weighted backpack. It comes from military training, and the extra load makes the muscles work harder, giving you a full-body workout without losing the low-impact nature of walking.
+
+Nordic walking uses special poles like those in cross-country skiing, so the arms, shoulders, and core join in. It began in Finland as off-season training for skiers. Research shows it burns [[5]] 20 percent more energy than ordinary walking, with heart health benefits [[6]] to jogging and swimming.
+
+Finally, aqua jogging means running in the deep end of a pool while wearing a flotation belt, with the feet never touching the bottom. The water provides natural [[7]], so the muscles work harder while joint impact disappears. This makes it ideal for [[8]] runners and beginners alike.
+
+After all, the best exercise is the one you will actually stick with.`,
+    bank: [
+      { w: "benefits", zh: "好處 (benefit 複數)" },
+      { w: "decorations", zh: "裝飾品 (decoration 複數)", d: true },
+      { w: "injured", zh: "受傷的" },
+      { w: "involves", zh: "需要、包含 (involve v.)" },
+      { w: "joints", zh: "關節 (joint 複數)" },
+      { w: "obedient", zh: "聽話的", d: true },
+      { w: "pace", zh: "速度、步調" },
+      { w: "resistance", zh: "阻力" },
+      { w: "roughly", zh: "大約" },
+      { w: "similar", zh: "類似的" }
+    ],
+    answers: ["benefits", "pace", "joints", "involves", "roughly", "similar", "resistance", "injured"],
+    summary: "慢跑簡單又受歡迎，但不是人人適合，所以文章介紹四種對身體負擔較小的替代運動：一、日本田中教授發明的「慢跑」（niko niko running），速度慢到能邊跑邊聊天，用前腳掌短步輕跑，燃燒的卡路里是走路的兩倍；二、負重行走 rucking，源自軍事訓練，背著重物讓全身肌肉更用力；三、北歐式健走，使用特製登山杖，連手臂、肩膀與核心都會參與，約多消耗 20% 的能量；四、水中跑步，穿浮力腰帶在深水區跑，水提供阻力又沒有關節衝擊，很適合受傷的跑者與初學者。最後提醒：最好的運動就是你能持續做下去的那一種。",
+    phrases: [
+      ["put strain on", "對……造成負擔"],
+      ["hold a conversation", "進行對話"],
+      ["low-impact", "低衝擊的"],
+      ["burn calories", "燃燒卡路里"],
+      ["off-season training", "淡季訓練"],
+      ["ideal for", "非常適合"],
+      ["stick with", "堅持（做某事）"]
+    ]
+  },
+  {
+    title: "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes",
+    zhTitle: "極寒求生術：從結凍的青蛙到北極狐",
+    unit: "Unit 13 動物趣聞",
+    text: `When temperatures fall below freezing, most animals either migrate or hibernate. A few [[1]], however, do something far stranger: they nearly shut down completely and return to life when spring comes.
+
+The wood frog takes this to the extreme. It lies beneath fallen leaves and lets its body freeze solid. Its heart stops, and it shows no sign of life. To survive, the frog fills its cells with large amounts of sugar, which works as a natural antifreeze and stops sharp ice crystals from forming and causing damage that could be [[2]]. Wolf spiders rely on chemistry instead, slowly building up special chemicals during autumn that lower their freezing point. The painted turtle spends winter at the bottom of a frozen pond. Its metabolism slows to a [[3]], and it stops breathing air. Instead, it takes in oxygen from the water through special blood [[4]] in its skin.
+
+Warm-blooded mammals, however, must produce their own body heat. So instead of slowing down, many have developed [[5]] features built for winter. The Canada lynx has [[6]] to hunt across snow with ease. Its huge, fur-covered paws work like natural snowshoes, [[7]] its weight over a larger area so that it can cross soft snow without sinking. The Arctic fox uses a similar strategy, growing [[8]] fur under its feet, and its thick white coat keeps it warm even at minus 50 degrees Celsius. Survival, it seems, is a matter of remarkable adaptation.`,
+    bank: [
+      { w: "adapted", zh: "適應 (adapt v.)" },
+      { w: "crawl", zh: "爬行、極慢的速度" },
+      { w: "creatures", zh: "生物 (creature 複數)" },
+      { w: "fatal", zh: "致命的" },
+      { w: "muscles", zh: "肌肉 (muscle 複數)", d: true },
+      { w: "physical", zh: "身體的、物質的" },
+      { w: "protective", zh: "保護性的" },
+      { w: "sensitive", zh: "敏感的", d: true },
+      { w: "spreading", zh: "分散 (spread v.)" },
+      { w: "vessels", zh: "血管 (vessel 複數)" }
+    ],
+    answers: ["creatures", "fatal", "crawl", "vessels", "physical", "adapted", "spreading", "protective"],
+    summary: "氣溫降到冰點以下時，大多數動物會遷徙或冬眠，少數生物卻幾乎完全「關機」，等春天再復活。林蛙讓身體凍成硬塊、心跳停止，同時在細胞裡充滿糖分當天然防凍劑，防止尖銳冰晶造成致命傷害；狼蛛在秋天累積特殊化學物質來降低結冰點；錦龜整個冬天待在結冰池塘底，新陳代謝慢到幾乎停止，靠皮膚的血管從水中吸收氧氣。恆溫的哺乳類則得自己製造體熱，演化出適合冬天的身體特徵：加拿大猞猁有巨大多毛的腳掌像天然雪鞋，能分散重量、不陷入雪中；北極狐腳底長毛，厚白毛皮在零下 50 度也能保暖。求生，真的是一門關於驚人適應力的學問。",
+    phrases: [
+      ["migrate / hibernate", "遷徙 / 冬眠"],
+      ["shut down", "（機能）停止運作"],
+      ["work as", "充當、作為"],
+      ["rely on", "依賴"],
+      ["slow to a crawl", "慢到幾乎停止"],
+      ["take in", "吸收、攝取"],
+      ["a matter of", "……的問題、關乎……"]
+    ]
+  }
+];
+
+const FINAL = {
+  title: "Santa's Bonus Round",
+  zhTitle: "聖誕樹加分關：單字與文法",
+  vocab: [
+    { q: "The king ignored the old ______ that said a stranger would one day take his throne.", opts: ["aircraft", "prophecy", "attraction", "experiment"], ans: 1, zh: "prophecy 預言：an old prophecy 是「古老的預言」，後面接 that 子句說明預言的內容。", unit: "U1" },
+    { q: "In English, \"a piece of cake\" is an ______ that means something is very easy.", opts: ["alternative", "aircraft", "idiom", "experiment"], ans: 2, zh: "idiom 慣用語：a piece of cake 字面是「一塊蛋糕」，真正意思是「輕而易舉」。", unit: "U4" },
+    { q: "He keeps his diary in a ______ place where no one else can read it.", opts: ["festive", "massive", "minimal", "private"], ans: 3, zh: "private 私人的、隱密的：日記放在別人看不到的地方，所以是 a private place。", unit: "U6" },
+    { q: "Her first album ______ at No. 3 on the chart last month.", opts: ["hibernated", "debuted", "overlooked", "experimented"], ans: 1, zh: "debut 首次登場：debuted at No. 3 表示一推出就登上排行榜第 3 名。", unit: "U6" },
+    { q: "The old tower is the biggest tourist ______ in the town.", opts: ["alternative", "sleigh", "attraction", "prophecy"], ans: 2, zh: "attraction 吸引人的事物、景點：tourist attraction 是「觀光景點」。", unit: "U7" },
+    { q: "The streets look very ______ with red lanterns and bright lights during the New Year.", opts: ["festive", "private", "minimal", "alternative"], ans: 0, zh: "festive 節慶的、歡樂的：紅燈籠與明亮燈飾讓街道充滿節慶氣氛。", unit: "U7" },
+    { q: "A small ______ landed safely on the short runway.", opts: ["sleigh", "mammal", "idiom", "aircraft"], ans: 3, zh: "aircraft 飛機、航空器：能降落在跑道上的是 aircraft（單複數同形）。", unit: "U8" },
+    { q: "In science class, we ran a simple ______ to see which plants grow faster in the dark.", opts: ["experiment", "charity", "prophecy", "attraction"], ans: 0, zh: "experiment 實驗：run an experiment 是「做實驗」。", unit: "U8" },
+    { q: "From the hotel balcony, you can ______ the whole harbor.", opts: ["debut", "hibernate", "overlook", "experiment"], ans: 2, zh: "overlook 俯瞰；（也有「忽略」之意）：從陽台能看到整個港口，用 overlook。", unit: "U11 清邁" },
+    { q: "In snowy lands, people once traveled across frozen fields in a horse-drawn ______.", opts: ["idiom", "sleigh", "attraction", "charity"], ans: 1, zh: "sleigh 雪橇：horse-drawn sleigh 是「馬拉的雪橇」，在雪地裡的交通工具。", unit: "U11 聖誕傳說" },
+    { q: "The students sold cookies to raise money for a local ______.", opts: ["mammal", "aircraft", "prophecy", "charity"], ans: 3, zh: "charity 慈善機構、慈善：raise money for a charity 是「為慈善機構募款」。", unit: "U12" },
+    { q: "A ______ crowd filled the stadium, and the noise was deafening.", opts: ["minimal", "private", "massive", "alternative"], ans: 2, zh: "massive 巨大的：massive crowd 是「龐大的人群」，所以噪音震耳欲聾。", unit: "U12" },
+    { q: "The bridge is closed, so we must find ______ routes to school.", opts: ["festive", "alternative", "massive", "minimal"], ans: 1, zh: "alternative 替代的、其他的：橋封閉了，要找 alternative routes（替代路線）。", unit: "U13 Stay Fit" },
+    { q: "The storm caused only ______ damage, so the shop reopened the next day.", opts: ["minimal", "massive", "festive", "private"], ans: 0, zh: "minimal 極小的、最低限度的：損害很小，所以商店隔天就重新營業。", unit: "U13 Stay Fit" },
+    { q: "Bears ______ in caves during the cold months and eat very little.", opts: ["debut", "hibernate", "overlook", "experiment"], ans: 1, zh: "hibernate 冬眠：熊在寒冷月份待在洞穴裡、幾乎不吃東西，就是冬眠。", unit: "U13 Big Chill" },
+    { q: "Whales are not fish; they are ______ that breathe air.", opts: ["sleighs", "idioms", "mammals", "relics"], ans: 2, zh: "mammal 哺乳動物：鯨魚用肺呼吸空氣，是 mammals；此處主詞是複數，所以用 mammals。", unit: "U13 Big Chill" }
+  ],
+  grammar: [
+    { q: "I visited Kyoto last spring, ______ I tried some of the best noodles of my life.", opts: ["where", "which", "who", "whose"], ans: 0, point: "非限定形容詞子句 where", zh: "where 補充說明地點 Kyoto，前面要加逗號（非限定用法）。" },
+    { q: "The girl ______ bike was stolen asked the police for help.", opts: ["who", "whom", "whose", "which"], ans: 2, point: "所有格關係代名詞 whose", zh: "girl 與 bike 是「所有」關係（the girl's bike），所以用 whose。" },
+    { q: "At the end of the road ______ a small bakery.", opts: ["stand", "stands", "standing", "to stand"], ans: 1, point: "倒裝句", zh: "地方副詞片語放句首，動詞倒裝在名詞主詞前；主詞 bakery 是單數，動詞用 stands。" },
+    { q: "Can you tell me ______?", opts: ["where does the library", "where is the library", "is where the library", "where the library is"], ans: 3, point: "wh- 名詞子句", zh: "wh- 名詞子句要用直述句語序：where + S + V，所以是 where the library is。" },
+    { q: "The boy ______ the guitar on the stage is my cousin.", opts: ["playing", "plays", "played", "is playing"], ans: 0, point: "分詞片語修飾名詞", zh: "who is playing 省略 who is 簡化為 playing，修飾 the boy。" },
+    { q: "______ in a small town, Ella knows everyone on her street.", opts: ["Live", "Living", "Lived", "To live"], ans: 1, point: "分詞構句", zh: "Ella 與 live 是主動關係，分詞構句用 V-ing：Living in a small town。" },
+    { q: "Lucas listened to the music with his eyes ______.", opts: ["closing", "close", "to close", "closed"], ans: 3, point: "with + O + OC", zh: "eyes 與 close 是被動關係（眼睛被闔上），用過去分詞 closed。" },
+    { q: "______ she said made everyone laugh.", opts: ["That", "Which", "What", "Whom"], ans: 2, point: "複合關係代名詞 what", zh: "what = the thing that，在子句中作 said 的受詞，並引導名詞子句當主詞。" }
+  ]
+};
+/* =====================================================================
+   3D 引擎（Part 1）：工具、合併幾何體、粒子、10 棟建築的造型
+   ===================================================================== */
+const World = (function () {
+'use strict';
+const T = THREE;
+const MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || Math.min(window.innerWidth, window.innerHeight) < 560;
+const TAU = Math.PI * 2;
+
+// ---------- 亂數（固定種子，每次載入場景一樣） ----------
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(20261204);
+const rr = (a, b) => a + (b - a) * R();
+const pick = (arr) => arr[Math.floor(R() * arr.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeIO = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const wrapAngle = (d) => ((d + Math.PI) % TAU + TAU) % TAU - Math.PI;
+
+// ---------- 合併幾何體：把一棟建築的所有小零件烘成 1 個 Mesh（頂點色） ----------
+const GEO = {};
+const geo = (key, make) => GEO[key] || (GEO[key] = make());
+const boxG = new T.BoxGeometry(1, 1, 1);
+const _m = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3();
+
+class Baker {
+  constructor() { this.parts = []; }
+  add(g, color, x, y, z, o) { this.parts.push({ g, c: new T.Color(color), x: x || 0, y: y || 0, z: z || 0, o: o || {} }); return this; }
+  box(w, h, d, color, x, y0, z, o) { return this.add(boxG, color, x, y0 + h / 2, z, Object.assign({ sx: w, sy: h, sz: d }, o)); }
+  cyl(rt, rb, h, color, x, y0, z, seg, o) {
+    seg = seg || 10;
+    const g = geo('cyl' + rt + '_' + rb + '_' + seg, () => new T.CylinderGeometry(rt, rb, 1, seg));
+    return this.add(g, color, x, y0 + h / 2, z, Object.assign({ sy: h }, o));
+  }
+  cone(r, h, color, x, y0, z, seg, o) {
+    seg = seg || 8;
+    const g = geo('cone' + seg, () => new T.ConeGeometry(1, 1, seg));
+    return this.add(g, color, x, y0 + h / 2, z, Object.assign({ sx: r, sy: h, sz: r }, o));
+  }
+  sph(r, color, x, y, z, seg, o) {
+    seg = seg || 8;
+    const g = geo('sph' + seg, () => new T.SphereGeometry(1, seg, Math.max(4, Math.round(seg * .75))));
+    o = o || {}; return this.add(g, color, x, y, z, Object.assign({}, o, { sx: r * (o.sx || 1), sy: r * (o.sy || 1), sz: r * (o.sz || 1) }));
+  }
+  // 以 z 為軸的圓盤（面向前方）
+  disc(r, th, color, x, yc, z, seg, o) {
+    const g = geo('cylU' + (seg || 14), () => new T.CylinderGeometry(1, 1, 1, seg || 14));
+    return this.add(g, color, x, yc, z, Object.assign({ sx: r, sy: th, sz: r, rx: Math.PI / 2 }, o));
+  }
+  build() {
+    if (!this.parts.length) return null;
+    const P = [], N = [], C = [];
+    for (const p of this.parts) {
+      const g = p.g.index ? p.g.toNonIndexed() : p.g.clone();
+      const o = p.o;
+      _e.set(o.rx || 0, o.ry || 0, o.rz || 0);
+      _q.setFromEuler(_e);
+      _m.compose(_p.set(p.x, p.y, p.z), _q, _s.set(o.sx === undefined ? 1 : o.sx, o.sy === undefined ? 1 : o.sy, o.sz === undefined ? 1 : o.sz));
+      g.applyMatrix4(_m);
+      g.deleteAttribute('uv');
+      g.deleteAttribute('normal');
+      g.computeVertexNormals();           // 非索引 → 平面法線 = 低多邊形質感
+      const pa = g.attributes.position.array, na = g.attributes.normal.array;
+      for (let i = 0; i < pa.length; i++) { P.push(pa[i]); N.push(na[i]); }
+      const cnt = pa.length / 3;
+      const col = o.cv ? o.cv : p.c;
+      for (let i = 0; i < cnt; i++) C.push(col.r, col.g, col.b);
+      g.dispose();
+    }
+    const out = new T.BufferGeometry();
+    out.setAttribute('position', new T.Float32BufferAttribute(P, 3));
+    out.setAttribute('normal', new T.Float32BufferAttribute(N, 3));
+    out.setAttribute('color', new T.Float32BufferAttribute(C, 3));
+    out.computeBoundingBox(); out.computeBoundingSphere();
+    return out;
+  }
+}
+const lambertVC = (extra) => new T.MeshLambertMaterial(Object.assign({ vertexColors: true }, extra || {}));
+
+// 三角稜柱屋頂：屋脊沿 x 軸，寬度沿 z 軸，底在 y=0
+function prism(wide, h, len) {
+  return geo('prism' + wide.toFixed(3) + '_' + h.toFixed(3) + '_' + len.toFixed(3), () => {
+    const sh = new T.Shape(); sh.moveTo(-wide / 2, 0); sh.lineTo(wide / 2, 0); sh.lineTo(0, h); sh.lineTo(-wide / 2, 0);
+    const g = new T.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false });
+    g.translate(0, 0, -len / 2);
+    g.rotateY(Math.PI / 2);
+    return g;
+  });
+}
+
+// ---------- 粒子系統（自訂 shader：每顆有大小與透明度） ----------
+const uPxU = { value: 1000 };
+const PVERT = 'attribute float size;attribute float alpha;attribute vec3 pcolor;varying float vA;varying vec3 vC;uniform float uPx;' +
+  'void main(){vA=alpha;vC=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*mv;gl_PointSize=size*uPx/max(0.1,-mv.z);}';
+const PFRAG = 'precision mediump float;varying float vA;varying vec3 vC;uniform float uStar;' +
+  'void main(){vec2 p=gl_PointCoord-0.5;float r=length(p);float a;' +
+  'if(uStar>0.5){float ang=atan(p.y,p.x);float k=0.5+0.5*cos(5.0*ang);float t=mix(0.16,0.5,k);a=smoothstep(t,t-0.1,r);}' +
+  'else{a=smoothstep(0.5,0.1,r);}' +
+  'if(a*vA<0.01)discard;gl_FragColor=vec4(vC,a*vA);}';
+
+class PS {
+  constructor(n, opt) {
+    opt = opt || {};
+    this.n = n; this.g = opt.gravity || 0; this.cur = 0;
+    this.pos = new Float32Array(n * 3); this.size = new Float32Array(n); this.alpha = new Float32Array(n); this.col = new Float32Array(n * 3);
+    this.vel = new Float32Array(n * 3); this.age = new Float32Array(n).fill(9); this.life = new Float32Array(n).fill(1);
+    this.s0 = new Float32Array(n); this.s1 = new Float32Array(n); this.a0 = new Float32Array(n);
+    this.pos.fill(0, 0); for (let i = 0; i < n; i++) this.pos[i * 3 + 1] = -999;
+    const g = new T.BufferGeometry();
+    this.aPos = new T.BufferAttribute(this.pos, 3).setUsage(T.DynamicDrawUsage);
+    this.aSize = new T.BufferAttribute(this.size, 1).setUsage(T.DynamicDrawUsage);
+    this.aAlpha = new T.BufferAttribute(this.alpha, 1).setUsage(T.DynamicDrawUsage);
+    this.aCol = new T.BufferAttribute(this.col, 3).setUsage(T.DynamicDrawUsage);
+    g.setAttribute('position', this.aPos); g.setAttribute('size', this.aSize); g.setAttribute('alpha', this.aAlpha); g.setAttribute('pcolor', this.aCol);
+    const mat = new T.ShaderMaterial({
+      uniforms: { uPx: uPxU, uStar: { value: opt.star ? 1 : 0 } },
+      vertexShader: PVERT, fragmentShader: PFRAG, transparent: true, depthWrite: false,
+      blending: opt.additive ? T.AdditiveBlending : T.NormalBlending
+    });
+    this.points = new T.Points(g, mat);
+    this.points.frustumCulled = false;
+  }
+  spawn(x, y, z, vx, vy, vz, life, s0, s1, color, a0) {
+    const i = this.cur; this.cur = (this.cur + 1) % this.n;
+    this.pos[i * 3] = x; this.pos[i * 3 + 1] = y; this.pos[i * 3 + 2] = z;
+    this.vel[i * 3] = vx; this.vel[i * 3 + 1] = vy; this.vel[i * 3 + 2] = vz;
+    this.age[i] = 0; this.life[i] = life; this.s0[i] = s0; this.s1[i] = s1; this.a0[i] = a0 === undefined ? 1 : a0;
+    this.col[i * 3] = color.r; this.col[i * 3 + 1] = color.g; this.col[i * 3 + 2] = color.b;
+  }
+  update(dt) {
+    for (let i = 0; i < this.n; i++) {
+      if (this.age[i] >= this.life[i]) { if (this.alpha[i] !== 0) { this.alpha[i] = 0; this.size[i] = 0; } continue; }
+      this.age[i] += dt;
+      const t = Math.min(1, this.age[i] / this.life[i]);
+      this.vel[i * 3 + 1] += this.g * dt;
+      this.pos[i * 3] += this.vel[i * 3] * dt; this.pos[i * 3 + 1] += this.vel[i * 3 + 1] * dt; this.pos[i * 3 + 2] += this.vel[i * 3 + 2] * dt;
+      this.size[i] = lerp(this.s0[i], this.s1[i], t);
+      this.alpha[i] = this.a0[i] * Math.min(1, t * 6) * (1 - t);
+    }
+    this.aPos.needsUpdate = this.aSize.needsUpdate = this.aAlpha.needsUpdate = this.aCol.needsUpdate = true;
+  }
+}
+
+// ---------- 建築套件 ----------
+const WIN_DIM = 0xaebfd2, WIN_LIT = 0xffd466, WIN_ON = 0xffe58a;
+function mkCtx() { return { b: new Baker(), wl: new Baker(), wd: new Baker(), gl: new Baker(), chim: [], topY: 3, front: 1.2, doorX: 0, wg: [], bulbs: [] }; }
+
+function roof(c, L, D, y0, h, col, o) {
+  o = o || {};
+  const rl = L + (o.ol === undefined ? .34 : o.ol), rw = D + (o.ow === undefined ? .34 : o.ow);
+  const ox = o.x || 0;
+  c.b.add(prism(rw, h, rl), col, ox, y0, 0);
+  c.b.add(prism(rw * .92, h + .2, rl + .12), 0xffffff, ox, y0, 0);
+  const apex = h + .2;
+  const n = Math.floor(rl / .3);
+  for (let k = 0; k <= n; k++) { const t = k / n; c.bulbs.push([ox - rl / 2 + .05 + t * (rl - .1), y0 + .0 - Math.sin(t * Math.PI) * .1, rw / 2 + .03]); }
+  return { rw, rl, top: y0 + apex, snowY: (z) => y0 + apex * (1 - Math.abs(z) / (.46 * rw)) };
+}
+function chimney(c, x, z, rf, o) {
+  o = o || {};
+  const w = o.w || .42, topY = Math.max(rf.snowY(z), rf.snowY(z)) + (o.up || .6);
+  const baseY = rf.top - (rf.top - rf.snowY(z)) - .7;
+  c.b.box(w, topY - baseY, w, o.col || 0xb3513a, x, baseY, z);
+  c.b.box(w + .12, .12, w + .12, 0xffffff, x, topY - .04, z);
+  c.b.box(w * .55, .03, w * .55, 0x39414f, x, topY + .07, z);
+  c.chim.push([x, topY + .15, z]);
+  c.topY = Math.max(c.topY, topY + .2);
+}
+function door(c, x, f, col, o) {
+  o = o || {};
+  const w = o.w || .6, h = o.h || 1.0;
+  c.b.box(w + .14, h + .1, .05, 0xffffff, x, 0, f + .005);
+  c.b.box(w, h, .08, col, x, 0, f + .02);
+  c.b.sph(.045, 0xffd35c, x + w * .32, h * .5, f + .09, 6);
+  c.b.box(w + .3, .09, .34, 0xdde6f0, x, 0, f + .12);
+}
+// face: 'f' 前、'l' 左、'r' 右
+function win(c, lit, face, pos, y, half, w, h) {
+  w = w || .42; h = h || .46;
+  const B = lit ? c.wl : c.wd, P = lit ? WIN_LIT : WIN_DIM;
+  c.wg.push(face === 'f' ? [pos, y - h / 2, half + .14, lit] : [(face === 'r' ? 1 : -1) * (half + .14), y - h / 2, pos, lit]);
+  if (face === 'f') {
+    c.b.box(w + .12, h + .12, .05, 0xffffff, pos, y - h / 2 - .06, half + .005);
+    B.box(w, h, .05, P, pos, y - h / 2, half + .035);
+    c.b.box(.04, h, .06, 0xffffff, pos, y - h / 2, half + .04);
+    c.b.box(w, .04, .06, 0xffffff, pos, y - .02, half + .04);
+    c.b.box(w + .2, .06, .14, 0xffffff, pos, y - h / 2 - .1, half + .07);
+  } else {
+    const s = face === 'r' ? 1 : -1;
+    c.b.box(.05, h + .12, w + .12, 0xffffff, s * half, y - h / 2 - .06, pos);
+    B.box(.05, h, w, P, s * (half + .03), y - h / 2, pos);
+    c.b.box(.06, h, .04, 0xffffff, s * (half + .035), y - h / 2, pos);
+    c.b.box(.06, .04, w, 0xffffff, s * (half + .035), y - .02, pos);
+    c.b.box(.14, .06, w + .2, 0xffffff, s * (half + .06), y - h / 2 - .1, pos);
+  }
+}
+function cane(c, x, z, h) {
+  const n = 5;
+  for (let k = 0; k < n; k++) c.b.cyl(.065, .065, h / n, k % 2 ? 0xffffff : 0xe8505b, x, k * h / n, z, 8);
+  c.b.sph(.085, 0xe8505b, x, h + .02, z, 6);
+}
+function stripes(c, L, y0, h, f, cols, n) {
+  const w = L / n;
+  for (let k = 0; k < n; k++) c.b.box(w * .5, h, .03, cols, -L / 2 + w * (k + .5), y0, f + .012);
+}
+function awning(c, wd, f, y, c1, c2, n, depth) {
+  n = n || 8; depth = depth || .75;
+  const w = wd / n, ang = .5;
+  for (let k = 0; k < n; k++) c.b.add(boxG, k % 2 ? c2 : c1, -wd / 2 + w * (k + .5), y - Math.sin(ang) * depth / 2, f + Math.cos(ang) * depth / 2 + .03, { sx: w, sy: .06, sz: depth, rx: ang });
+  // 前緣荷葉邊
+  for (let k = 0; k < n; k++) c.b.sph(w * .5, k % 2 ? c2 : c1, -wd / 2 + w * (k + .5), y - Math.sin(ang) * depth, f + Math.cos(ang) * depth + .03, 6, { sy: .6, sz: .6 });
+}
+
+const GIFT_COLS = [0xe8505b, 0x3fbf8f, 0xffc94d, 0x6ec5f2, 0xb58cff, 0xff9fbd];
+
+// ===== 1 薑餅屋 =====
+function b1(c) {
+  const L = 2.7, D = 2.3, H = 1.35, f = D / 2; c.front = f;
+  c.b.box(L, H, D, 0xc98a4b, 0, 0, 0);
+  c.b.box(L + .1, .17, D + .1, 0xf8efe0, 0, 0, 0);
+  const rf = roof(c, L, D, H, 1.1, 0x7a4a28);
+  for (let k = -5; k <= 5; k++) c.b.sph(.1, 0xffffff, k * .25, H - .06, f + .03, 6, { sy: 1.3 });
+  [[-.9, 0xe8505b], [-.3, 0x3fbf8f], [.35, 0xffc94d], [.95, 0xb58cff]].forEach((g, i) => c.b.sph(.13, g[1], g[0], rf.snowY(.18) + .04, .18 + (i % 2) * .08, 6));
+  door(c, 0, f, 0x5b331d);
+  cane(c, -.62, f + .22, 1.0); cane(c, .62, f + .22, 1.0);
+  [-.95, .95].forEach(x => win(c, true, 'f', x, .98, f, .4, .42));
+  win(c, false, 'l', -.2, .98, L / 2); win(c, true, 'r', .2, .98, L / 2);
+  c.b.sph(.16, 0xe8505b, 0, 1.0 + .28, f + .1, 6, { sy: .75 }); // 門上糖果心
+  chimney(c, .75, -.28, rf);
+  c.topY = Math.max(c.topY, rf.top);
+}
+// ===== 2 糖果店 =====
+function b2(c) {
+  const L = 2.6, D = 2.2, H = 1.3, f = D / 2; c.front = f;
+  c.b.box(L, H, D, 0xff9fbd, 0, 0, 0);
+  stripes(c, L, .17, H - .17, f, 0xffffff, 6);
+  c.b.box(L + .1, .17, D + .1, 0xffffff, 0, 0, 0);
+  const rf = roof(c, L, D, H, 1.05, 0x6fd8b4);
+  door(c, 0, f, 0xffe066);
+  awning(c, 1.5, f, 1.34, 0xe8505b, 0xffffff, 6, .5);
+  win(c, true, 'f', -.95, .92, f, .4, .5); win(c, false, 'f', .95, .92, f, .4, .5);
+  win(c, true, 'l', 0, .92, L / 2); win(c, false, 'r', 0, .92, L / 2);
+  [-1.75, 1.75].forEach((x, i) => {
+    c.b.cyl(.04, .04, 1.05, 0xffffff, x, 0, f + .45, 8);
+    c.b.disc(.36, .09, i ? 0xe8505b : 0xff7aa8, x, 1.42, f + .45, 16);
+    c.b.disc(.25, .1, 0xffffff, x, 1.42, f + .45, 16);
+    c.b.disc(.13, .11, i ? 0xffc94d : 0x6ec5f2, x, 1.42, f + .45, 12);
+  });
+  chimney(c, -.75, -.25, rf, { col: 0xd9738c });
+  c.topY = Math.max(c.topY, rf.top);
+}
+// ===== 3 玩具工坊 =====
+function b3(c) {
+  const L = 2.8, D = 2.4, H = 1.5, f = D / 2; c.front = f;
+  c.b.box(L, H, D, 0xffe066, 0, 0, 0);
+  c.b.box(L + .1, .17, D + .1, 0xffffff, 0, 0, 0);
+  const rf = roof(c, L, D, H, 1.15, 0x6ec5f2);
+  door(c, 0, f, 0xe8505b);
+  // 齒輪
+  c.b.disc(.3, .07, 0xff9a3c, 0, 1.3, f + .04, 10);
+  c.b.disc(.13, .1, 0xfff0b0, 0, 1.3, f + .06, 8);
+  for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; c.b.box(.12, .12, .07, 0xff9a3c, Math.cos(a) * .34, 1.3 + Math.sin(a) * .34 - .06, f + .04, { rz: a }); }
+  win(c, true, 'f', -1.0, .98, f, .44, .48); win(c, false, 'f', 1.0, .98, f, .44, .48);
+  win(c, true, 'l', 0, .98, L / 2); win(c, true, 'r', 0, .98, L / 2);
+  // 積木堆
+  c.b.box(.4, .4, .4, 0xe8505b, 1.82, 0, f - .05, { ry: .3 });
+  c.b.box(.4, .4, .4, 0x3fbf8f, 1.76, 0, f - .72, { ry: -.2 });
+  c.b.box(.4, .4, .4, 0x6ec5f2, 1.8, .4, f - .3, { ry: .5 });
+  c.b.sph(.1, 0xffffff, 1.8, .85, f - .3, 6);
+  // 玩具火車頭（左前）
+  c.b.box(.5, .26, .3, 0x3fbf8f, -1.78, .08, f - .25); c.b.cyl(.1, .1, .22, 0xe8505b, -1.7, .34, f - .25, 8);
+  [-1.9, -1.66].forEach(wx => [-.14, .14].forEach(z => c.b.cyl(.08, .08, .05, 0x39414f, wx, .055, f - .25 + z, 8, { rx: Math.PI / 2 })));
+  chimney(c, -.8, -.3, rf, { w: .5, col: 0xd0663a });
+  c.topY = Math.max(c.topY, rf.top);
+}
+// ===== 5 溜冰場小屋（右邊小屋、左邊冰場） =====
+function b5(c) {
+  const L = 1.9, D = 1.7, H = 1.25, hx = .75, f = D / 2; c.front = f; c.doorX = hx;
+  c.b.box(L, H, D, 0xf3f9ff, hx, 0, 0);
+  for (let k = 0; k < 5; k++) c.b.box(.15, H - .17, .03, 0x6ec5f2, hx - L / 2 + .2 + k * (L - .4) / 4, .17, f + .012);
+  c.b.box(L + .1, .17, D + .1, 0x6ec5f2, hx, 0, 0);
+  const rf = roof(c, L, D, H, 1.0, 0x4aa3df, { x: hx });
+  door(c, hx, f, 0xe8505b, { w: .54, h: .95 });
+  win(c, true, 'f', hx - .66, .92, f, .3, .4); win(c, false, 'f', hx + .66, .92, f, .3, .4);
+  win(c, true, 'r', 0, .92, hx + L / 2, .42, .42);
+  win(c, false, 'l', 0, .92, hx - L / 2, .42, .42);
+  // 冰場
+  c.b.cyl(.98, .98, .09, 0xffffff, -1.0, 0, .08, 20);
+  c.b.cyl(.84, .84, .11, 0xd6f1ff, -1.0, 0, .08, 20);
+  c.b.cyl(.5, .5, .115, 0xe9f8ff, -1.0, 0, .08, 14);
+  [0, 1, 2, 3, 4, 5].forEach(k => { const a = k / 6 * TAU + .3; c.b.cone(.075, .22, 0xff8a2a, -1.0 + Math.cos(a) * .93, .09, .08 + Math.sin(a) * .93, 6); });
+  // 溜冰鞋掛牆
+  c.b.box(.12, .1, .04, 0xe8505b, hx + .05, .3, f + .06); 
+  chimney(c, hx + .4, -.2, rf);
+  c.topY = Math.max(c.topY, rf.top);
+}
+// ===== 10 冰雪城堡 =====
+function b10(c) {
+  const KW = 2.4, KD = 1.9, KH = 1.55, f = KD / 2; c.front = f;
+  c.b.box(KW, KH, KD, 0xdff3ff, 0, 0, 0);
+  c.b.box(KW + .1, .18, KD + .1, 0xffffff, 0, 0, 0);
+  c.b.box(KW + .12, .12, KD + .12, 0xffffff, 0, KH - .04, 0);
+  c.b.box(KW - .1, .14, KD - .1, 0xffffff, 0, KH + .06, 0);
+  for (let x = -1.0; x <= 1.01; x += .5) { c.b.box(.26, .24, .2, 0xeaf7ff, x, KH + .16, f - .05); c.b.box(.26, .24, .2, 0xeaf7ff, x, KH + .16, -f + .05); }
+  // 城門
+  c.b.box(.86, 1.06, .05, 0xffffff, 0, 0, f + .005); c.b.disc(.43, .05, 0xffffff, 0, 1.06, f + .005, 14);
+  c.b.box(.7, 1.0, .07, 0x2d4a7a, 0, 0, f + .02); c.b.disc(.35, .07, 0x2d4a7a, 0, 1.0, f + .02, 14);
+  c.wl.box(.5, .8, .02, 0xffe58a, 0, .08, f + .065);
+  [-.15, 0, .15].forEach(x => c.b.box(.025, .8, .02, 0xc8962e, x, .08, f + .08));
+  c.b.box(.5, .025, .02, 0xc8962e, 0, .55, f + .08);
+  c.b.box(1.0, .1, .34, 0xdde6f0, 0, 0, f + .14);
+  win(c, true, 'f', -.78, 1.1, f, .3, .42); win(c, false, 'f', .78, 1.1, f, .3, .42);
+  // 角塔
+  [[-1.25, 1.0, 2.5], [1.25, 1.0, 2.5], [-1.25, -1.0, 2.9], [1.25, -1.0, 2.9]].forEach((t, i) => {
+    c.b.cyl(.46, .5, t[2], 0xc6e7fb, t[0], 0, t[1], 10);
+    c.b.cyl(.55, .55, .12, 0xffffff, t[0], t[2] - .06, t[1], 10);
+    c.b.cone(.64, .95, 0x7dc3f0, t[0], t[2], t[1], 10);
+    c.b.cone(.45, .7, 0xffffff, t[0], t[2] + .95 + .04 - .7, t[1], 10);
+    if (i < 2) win(c, i === 0, 'f', t[0], 1.55, t[1] + .5 - .03, .18, .32);
+  });
+  c.b.cyl(.02, .02, .55, 0x7a5a3a, -1.25, 2.9 + .95, -1.0, 6); c.b.box(.34, .2, .03, 0xe24d4d, -1.08, 2.9 + .95 + .32, -1.0);
+  c.b.cyl(.02, .02, .55, 0x7a5a3a, 1.25, 2.5 + .95, 1.0, 6); c.b.box(.34, .2, .03, 0x3fbf8f, 1.42, 2.5 + .95 + .32, 1.0);
+  // 中央高塔
+  c.b.cyl(.55, .62, 1.7, 0xd3ecfd, 0, KH, -.2, 10);
+  c.b.cyl(.66, .66, .12, 0xffffff, 0, KH + 1.7 - .06, -.2, 10);
+  c.b.cone(.78, 1.3, 0x5aa9e6, 0, KH + 1.7, -.2, 10);
+  c.b.cone(.52, .95, 0xffffff, 0, KH + 1.7 + 1.3 + .05 - .95, -.2, 10);
+  win(c, true, 'f', 0, KH + .9, -.2 + .56, .22, .36);
+  c.b.sph(.1, 0xffd35c, 0, KH + 1.7 + 1.3 + .08, -.2, 6);
+  // 冰晶
+  [[1.95, f - .25, .8, .16], [-1.95, f - .25, .7, .15], [2.05, f - .75, .5, .12], [-2.05, f - .75, .55, .12]].forEach(p => {
+    c.gl.cone(p[3], p[2], 0xaee6ff, p[0], 0, p[1], 5);
+    c.gl.cone(p[3] * .7, p[2] * .6, 0xcff3ff, p[0] + .18, 0, p[1] + .1, 5);
+  });
+  for (let k = 0; k <= 8; k++) c.bulbs.push([-1.1 + k * .275, KH + .05 - Math.sin(k / 8 * Math.PI) * .08, f + .08]);
+  c.wg.push([0, .6, f + .2, true, 1.6]);
+  const rfx = { top: KH + .2, snowY: () => KH + .2 };
+  chimney(c, .65, .35, rfx, { w: .3, col: 0x9fb4cc, up: .5 });
+  c.topY = Math.max(c.topY, KH + 1.7 + 1.3 + .3);
+}
+
+// ===== 熱可可小屋 =====
+function cocoa(c) {
+  const L = 2.5, D = 2.1, H = 1.35, f = D / 2; c.front = f; c.doorX = .7;
+  c.b.box(L, H, D, 0x9a6444, 0, 0, 0);
+  c.b.box(L + .1, .17, D + .1, 0xf3e6d3, 0, 0, 0);
+  const rf = roof(c, L, D, H, 1.1, 0xc8453f);
+  door(c, .7, f, 0x5a3320, { w: .56, h: .98 });
+  win(c, true, 'f', -.55, 1.0, f, .85, .5);
+  c.b.box(1.15, .08, .36, 0xf3e6d3, -.55, .58, f + .2);
+  c.b.cyl(.09, .08, .15, 0xffffff, -.85, .66, f + .22, 8); c.b.cyl(.09, .08, .15, 0xe8505b, -.35, .66, f + .22, 8);
+  awning(c, 1.2, f, 1.3, 0xe8505b, 0xffffff, 6, .45);
+  c.b.cyl(.34, .3, .52, 0xffffff, 1.85, 0, f - .35, 12); c.b.cyl(.3, .3, .05, 0x6b3a22, 1.85, .52, f - .35, 12);
+  c.b.box(.1, .3, .1, 0xffffff, 2.2, .1, f - .35); c.b.sph(.1, 0xffffff, 1.78, .62, f - .35, 6); c.b.sph(.1, 0xffffff, 1.95, .62, f - .3, 6);
+  c.wg.push([1.85, .45, f - .0, true, 1.0]);
+  win(c, true, 'l', 0, .98, L / 2); win(c, false, 'r', 0, .98, L / 2);
+  chimney(c, -.8, -.25, rf);
+  c.topY = Math.max(c.topY, rf.top);
+}
+// ===== 旋轉木馬 =====
+function carousel(c) {
+  const R = 1.5, top = 2.1; c.front = R + .05; c.doorX = 0;
+  c.b.cyl(R + .15, R + .15, .2, 0xe6d8ff, 0, 0, 0, 16);
+  c.b.cyl(R, R, .06, 0xffb3d1, 0, .2, 0, 16);
+  c.b.cyl(.2, .2, 1.85, 0xffd35c, 0, .26, 0, 8);
+  c.b.cone(R + .25, .95, 0xb58cff, 0, top, 0, 12);
+  snowTier(c.b, 0, top, 0, R + .25, .95);
+  c.b.sph(.1, 0xffd35c, 0, top + 1.0, 0, 6);
+  const cols = [0xe8505b, 0x6ec5f2, 0xffc94d, 0x3fbf8f, 0xff9fbd, 0xb58cff];
+  for (let k = 0; k < 6; k++) {
+    const a = k / 6 * TAU, x = Math.sin(a) * R * .68, z = Math.cos(a) * R * .68, ry = a + Math.PI / 2, up = k % 2 ? .12 : 0;
+    c.b.cyl(.025, .025, 1.5, 0xffd35c, x, .26, z, 5);
+    c.b.box(.46, .22, .17, cols[k], x, .66 + up, z, { ry });
+    c.b.box(.12, .26, .13, cols[k], x + Math.cos(a) * .2, .78 + up, z - Math.sin(a) * .2, { ry });
+    c.b.box(.17, .12, .12, 0xffffff, x + Math.cos(a) * .26, .96 + up, z - Math.sin(a) * .26, { ry });
+    c.b.box(.05, .26, .05, 0xffffff, x - Math.cos(a) * .12, .42 + up, z + Math.sin(a) * .12); c.b.box(.05, .26, .05, 0xffffff, x + Math.cos(a) * .12, .42 + up, z - Math.sin(a) * .12);
+  }
+  for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; c.b.sph(.13, k % 2 ? 0xffffff : 0xff7aa8, Math.sin(a) * (R + .25), top + .02, Math.cos(a) * (R + .25), 6, { sy: .8 }); }
+  for (let k = 0; k < 20; k++) { const a = k / 20 * TAU; c.bulbs.push([Math.sin(a) * (R + .27), top - .04, Math.cos(a) * (R + .27)]); }
+  c.wg.push([0, 1.3, 0, true, 2.6]);
+  c.topY = top + 1.5;
+}
+// ===== 紅白條紋馬戲團帳篷 =====
+function tent(c) {
+  const R = 1.5, H = 1.1, n = 12; c.front = R + .02; c.doorX = 0;
+  for (let k = 1; k < n; k++) { const a = k / n * TAU; c.b.box(2 * R * Math.tan(Math.PI / n) + .03, H, .1, k % 2 ? 0xffffff : 0xe24d4d, Math.sin(a) * R * .99, 0, Math.cos(a) * R * .99, { ry: a }); }
+  c.b.box(.9, 1.0, .08, 0xffd35c, 0, 0, R + .0); c.b.box(.7, .92, .1, 0x3a1a40, 0, 0, R + .02); c.wl.box(.52, .8, .04, WIN_LIT, 0, .06, R + .08);
+  c.b.box(1.1, .1, .4, 0xdde6f0, 0, 0, R + .2);
+  const wg = geo('wedge12', () => new T.ConeGeometry(1, 1, 1, 1, false, 0, TAU / 12));
+  for (let k = 0; k < n; k++) {
+    const g = geo('wedge' + k, () => new T.ConeGeometry(1, 1, 1, 1, false, k * TAU / n, TAU / n));
+    c.b.add(g, k % 2 ? 0xffffff : 0xe24d4d, 0, H + .9, 0, { sx: R + .2, sy: 1.8, sz: R + .2 });
+  }
+  const hs = .5, ys = H + 1.8 + .03 - hs, rs = (R + .2) * (1 - (ys - H) / 1.8) + .04;
+  c.b.cone(rs, hs, 0xffffff, 0, ys, 0, 12);
+  c.b.cyl(.03, .03, .8, 0xffd35c, 0, H + 1.8, 0, 6); c.b.box(.4, .24, .03, 0xe8505b, .22, H + 2.4, 0); c.b.sph(.07, 0xffd35c, 0, H + 2.62, 0, 6);
+  for (let k = 0; k < 24; k++) { const a = k / 24 * TAU; c.b.sph(.1, k % 2 ? 0xffd35c : 0xffffff, Math.sin(a) * (R + .2), H + .03, Math.cos(a) * (R + .2), 5, { sy: .7 }); c.bulbs.push([Math.sin(a) * (R + .22), H + .1, Math.cos(a) * (R + .22)]); }
+  c.wg.push([0, .6, R + .14, true, 1.8]);
+  c.topY = H + 2.9;
+}
+// ===== 音樂盒亭 =====
+function gazebo(c) {
+  const R = 1.4; c.front = R; c.doorX = 0;
+  c.b.cyl(R, R, .22, 0xf1dcff, 0, 0, 0, 8);
+  c.b.cyl(R - .15, R - .15, .04, 0xffc6e0, 0, .22, 0, 8);
+  for (let k = 0; k < 8; k++) { const a = k / 8 * TAU + Math.PI / 8; c.b.cyl(.07, .07, 1.35, k % 2 ? 0xffd35c : 0xffffff, Math.sin(a) * (R - .2), .22, Math.cos(a) * (R - .2), 8); }
+  c.b.cone(R + .3, 1.0, 0x7b5cc0, 0, 1.57, 0, 8);
+  snowTier(c.b, 0, 1.57, 0, R + .3, 1.0);
+  c.b.sph(.1, 0xffd35c, 0, 2.62, 0, 6);
+  c.b.cyl(.5, .5, .45, 0xc78bff, 0, .26, 0, 10); c.b.cyl(.55, .55, .07, 0xffffff, 0, .71, 0, 10);
+  c.b.cone(.11, .32, 0xff8fb5, 0, .78, 0, 6); c.b.sph(.065, 0xffdcb8, 0, 1.14, 0, 6);
+  for (let k = 0; k < 20; k++) { const a = k / 20 * TAU; c.bulbs.push([Math.sin(a) * (R + .32), 1.57 + .02, Math.cos(a) * (R + .32)]); }
+  [[.7, 1.3, .3], [-.6, 1.5, -.2], [.1, 1.7, -.6]].forEach(p => { c.wg.push([p[0], p[1], p[2], true, .8]); });
+  c.wg.push([0, 1.0, 0, true, 2.4]);
+  c.topY = 3.0;
+}
+// ===== 燈籠鋪 =====
+function lanternShop(c) {
+  const L = 2.5, D = 2.0, H = 1.35, f = D / 2; c.front = f;
+  c.b.box(L, H, D, 0xc9523f, 0, 0, 0);
+  c.b.box(L + .1, .17, D + .1, 0xffd35c, 0, 0, 0);
+  const rf = roof(c, L, D, H, 1.05, 0x3f3b7f);
+  door(c, 0, f, 0xffd35c, { w: .58, h: 1.0 });
+  win(c, true, 'f', -.95, .95, f, .4, .46); win(c, true, 'f', .95, .95, f, .4, .46);
+  win(c, false, 'l', 0, .95, L / 2); win(c, true, 'r', 0, .95, L / 2);
+  [-1.2, 1.2].forEach(x => c.b.cyl(.03, .03, 1.55, 0x6b3a22, x, 0, f + .38, 6));
+  c.b.box(2.5, .04, .04, 0x6b3a22, 0, 1.52, f + .38);
+  const lc = [0xe8505b, 0xffc94d, 0xff7aa8, 0xff8a2a, 0xe8505b, 0xffc94d];
+  for (let k = 0; k < 6; k++) { const x = -1.0 + k * .4; c.b.cyl(.01, .01, .18, 0xffd35c, x, 1.34, f + .38, 4); c.b.sph(.15, lc[k], x, 1.15, f + .38, 7, { sy: 1.25 }); c.b.cyl(.06, .06, .04, 0xffd35c, x, 1.31, f + .38, 6); c.wg.push([x, 1.15, f + .45, true, 1.3]); }
+  [-1.75, 1.75].forEach((x, i) => { c.b.sph(.32, i ? 0xffc94d : 0xe8505b, x, .384, f - .2, 8, { sy: 1.2 }); c.wg.push([x, .45, f + .05, true, 1.6]); });
+  chimney(c, -.8, -.25, rf);
+  c.topY = Math.max(c.topY, rf.top);
+}
+const BUILDERS = [cocoa, b1, carousel, tent, b5, b3, b2, gazebo, lanternShop, b10];
+const BUILD_META = [
+  { name: '熱可可小屋', flag: 0xc8453f }, { name: '薑餅屋攤位', flag: 0xe8505b }, { name: '旋轉木馬', flag: 0xb58cff },
+  { name: '馬戲團帳篷', flag: 0xe24d4d }, { name: '溜冰場小屋', flag: 0x4aa3df }, { name: '玩具工坊', flag: 0x3fbf8f },
+  { name: '糖果店', flag: 0xff7aa8 }, { name: '音樂盒亭', flag: 0x7b5cc0 }, { name: '燈籠鋪', flag: 0xffa764 }, { name: '水晶冰雪屋', flag: 0x6ec5f2 }
+];
+
+/* =====================================================================
+   3D 引擎（Part 2）：島嶼場景組裝、相機、互動、動畫、對外 API
+   ===================================================================== */
+const RX = 21, RZ = 17.5;              // 遊戲區（橢圓）
+const RING_RX = 12.8, RING_RZ = 10.6;  // 10 間小屋排成的橢圓
+const PLAZA_R = 5.8;
+const CF_X = 3.5, CF_Z = 2.8;          // 營火
+const RINK_X = -3.4, RINK_Z = 2.8, RINK_R = 1.7;
+const FOV = 44;
+const PITCH_MIN = 0.26, PITCH_MAX = 0.7, PITCH_DEF = 0.36;
+const YAW_MAX = 1.22;                  // ±70 度
+
+let renderer, scene, camera, canvas, labelsEl;
+let hemi, sun, fireLight;
+const cam = { tx: 0, ty: 1.2, tz: 0, yaw: 0, pitch: PITCH_DEF, dist: 42, shift: 0 };
+const fit = { dist: 42 };
+let overview = null, userZoomed = false, anim = null, uiLock = false, labelsVisible = true;
+let W = 800, H = 600, DPR = 1, time = 0;
+let hoverIdx = -2;                      // -2 none, -1 tree/campfire, 0..9 building
+const state = { done: [], allDone: false, bonusLit: [], bonusFinished: false };
+const B = [];                           // 建築資料
+const hitMeshes = [];
+const occ = [], placed = [];
+const pathSamples = [], pathLines = [];
+let treeObj = null, campfire = null, elves = [], smokePS, starPS, sparkPS, snowPS, treeGlow, clouds, shadowInst;
+let decoPS, fliesPS, orbsPS, glintPS, ambStarPS, ferris = null, mists = [];
+const deco = [];
+const labels = [], labelScr = [];
+const raycaster = new T.Raycaster(), ndc = new T.Vector2(), tmpV = new T.Vector3();
+
+// ---------- 小工具 ----------
+function shadowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+  gr.addColorStop(0, 'rgba(0,0,0,.62)'); gr.addColorStop(.55, 'rgba(0,0,0,.28)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const t = new T.CanvasTexture(c); return t;
+}
+function checkTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.beginPath(); g.arc(64, 64, 56, 0, TAU); g.fillStyle = '#35c27f'; g.fill(); g.lineWidth = 8; g.strokeStyle = '#fff'; g.stroke();
+  g.lineWidth = 15; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(38, 66); g.lineTo(57, 85); g.lineTo(92, 46); g.stroke();
+  return new T.CanvasTexture(c);
+}
+function inIsland(x, z, r, k) { k = k || .88; const a = (Math.abs(x) + r) / RX, b = (Math.abs(z) + r) / RZ; return a * a + b * b <= k * k; }
+function freeSpot(x, z, r, margin) {
+  margin = margin === undefined ? .3 : margin;
+  if (!inIsland(x, z, r)) return false;
+  if (Math.hypot(x, z) < PLAZA_R + r + .25) return false;
+  for (const o of occ) if (Math.hypot(x - o.x, z - o.z) < r + o.r + margin) return false;
+  for (const p of pathSamples) if (Math.hypot(x - p.x, z - p.z) < r + .62 + margin * .5) return false;
+  return true;
+}
+function snowTier(b, x, y0, z, r, h) {
+  const apex = y0 + h + .03, hs = h * .56, ys = apex - hs;
+  const rs = r * (1 - (ys - y0) / h) + .035;
+  b.cone(rs, hs, 0xffffff, x, ys, z, 8);
+}
+function registerObj(name, x, z, r, minY) { occ.push({ x, z, r, name }); placed.push({ name, x, z, r, minY: minY || 0 }); }
+
+// ---------- 雪地 ----------
+function groundH(x, z) { const r = Math.hypot(x, z), k = clamp((r - 30) / 18, 0, 1), s = k * k * (3 - 2 * k); return s * (Math.sin(x * .21 + 1.3) * Math.cos(z * .17) * .7 + Math.sin(x * .11 - z * .13) * .6); }
+function buildGround() {
+  const g = new T.RingGeometry(.01, 110, 100, 46); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position, col = new Float32Array(p.count * 3), c1 = new T.Color(0xeeeaff), c2 = new T.Color(0xc6bff0), t = new T.Color();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i); p.setY(i, groundH(x, z));
+    const n = clamp(.5 + .5 * Math.sin(x * .7 + z * .3) * Math.cos(z * .6 - x * .2), 0, 1) * .35 + clamp((Math.hypot(x, z) - 30) / 60, 0, .5);
+    t.copy(c1).lerp(c2, n); col[i * 3] = t.r; col[i * 3 + 1] = t.g; col[i * 3 + 2] = t.b;
+  }
+  g.setAttribute('color', new T.BufferAttribute(col, 3)); g.computeVertexNormals();
+  const m = new T.Mesh(g, lambertVC()); m.receiveShadow = true; scene.add(m);
+}
+
+// ---------- 地面貼花（廣場、小路） ----------
+const decalMat = (c, f) => new T.MeshLambertMaterial({ color: c, polygonOffset: true, polygonOffsetFactor: f || -1, polygonOffsetUnits: f || -1 });
+function flatDisc(r, y, color, seg) {
+  const m = new T.Mesh(new T.CircleGeometry(r, seg || 48), decalMat(color)); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; scene.add(m); return m;
+}
+function ribbon(pts, w, y, color) {
+  const pos = [], idx = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    let tx = b.x - a.x, tz = b.z - a.z; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    const nx = -tz, nz = tx, ww = w / 2 * (pts[i].w || 1);
+    pos.push(pts[i].x + nx * ww, y, pts[i].z + nz * ww, pts[i].x - nx * ww, y, pts[i].z - nz * ww);
+    if (i < pts.length - 1) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new T.Mesh(g, decalMat(color)); m.receiveShadow = true; scene.add(m); return m;
+}
+function addBench(x, z) {
+  const a = Math.atan2(CF_X - x, CF_Z - z);
+  const cs = Math.cos(a), sn = Math.sin(a), P = (lx, lz) => [x + lx * cs + lz * sn, z - lx * sn + lz * cs];
+  SC.box(1.15, .09, .38, 0xb8844f, x, .42, z, { ry: a });
+  SC.box(1.15, .3, .07, 0xb8844f, ...[P(0, -.18)[0]], .5, P(0, -.18)[1], { ry: a });
+  [-.48, .48].forEach(lx => { const q = P(lx, 0); SC.box(.07, .42, .3, 0x4a3a30, q[0], 0, q[1], { ry: a }); });
+  SC.box(1.1, .06, .34, 0xffffff, x, .51, z, { ry: a });
+  registerObj('bench', x, z, .7, 0);
+}
+function buildPlaza() {
+  flatDisc(PLAZA_R + .2, .012, 0x7c77b3, 64);
+  flatDisc(PLAZA_R, .016, 0xb4b0dc, 64);
+  flatDisc(4.1, .02, 0xa7a3d3, 48);
+  const cols = [0xff9a6a, 0xffd27a, 0xff8fb5, 0x8fd8ff];
+  for (let k = 0; k < 24; k++) { const a = k / 24 * TAU + .1; const m = flatDisc(.17, .024, cols[k % 4], 10); m.position.x = Math.cos(a) * 5.15; m.position.z = Math.sin(a) * 5.15; }
+  // 溜冰場
+  const rim = new T.Mesh(new T.CylinderGeometry(RINK_R + .16, RINK_R + .16, .1, 40), new T.MeshLambertMaterial({ color: 0xe9e4ff })); rim.position.set(RINK_X, .05, RINK_Z); scene.add(rim);
+  const ice = new T.Mesh(new T.CylinderGeometry(RINK_R, RINK_R, .06, 40), new T.MeshLambertMaterial({ color: 0xbfe2ff, emissive: 0x1d3b6e })); ice.position.set(RINK_X, .07, RINK_Z); ice.receiveShadow = true; scene.add(ice);
+  registerObj('rink', RINK_X, RINK_Z, RINK_R + .2, 0);
+  // 中央大道：3 座光之拱門（越遠越小）
+  const av = [];
+  for (let z = PLAZA_R - .3; z <= 15; z += .5) { av.push({ x: 0, z, w: 1 }); pathSamples.push({ x: 0, z }, { x: .9, z }, { x: -.9, z }); }
+  ribbon(av, 2.7, .014, 0x8a84bd); ribbon(av, 2.3, .02, 0xbab5e2);
+  [[7.6, 1.45], [10.2, 1.85], [13.0, 2.25]].forEach(a => {
+    const z = a[0], w = a[1], hp = 1.2;
+    const pts = [];
+    for (let k = 0; k <= 5; k++) { pts.push([-w, k / 5 * hp]); pts.push([w, k / 5 * hp]); }
+    for (let k = 0; k <= 16; k++) { const t = k / 16 * Math.PI; pts.push([Math.cos(t) * w, hp + Math.sin(t) * w]); }
+    pts.forEach((p, i) => { SCG.sph(.06, 0xfff0b0, p[0], p[1] + .05, z, 5); deco.push({ x: p[0], y: p[1] + .05, z, size: .55, col: i % 3 ? 0xffd27a : 0xffb36a, a: 1, tw: 1 }); });
+    [-w, w].forEach(x => { SC.cyl(.07, .08, hp, 0x3a3566, x, 0, z, 6); registerObj('arch', x, z, .3, 0); });
+  });
+  // 長椅
+  addBench(5.0, 1.1); addBench(2.3, 4.7);
+}
+
+// ---------- 建築 ----------
+function buildBuildings() {
+  for (let i = 0; i < 10; i++) {
+    const a = (130 + i * 31.11) * Math.PI / 180;
+    const x = RING_RX * Math.cos(a), z = RING_RZ * Math.sin(a);
+    const phi = Math.atan2(-x, -z);
+    const c = mkCtx(); BUILDERS[i](c);
+    const grp = new T.Group(); grp.position.set(x, 0, z); grp.rotation.y = phi; scene.add(grp);
+    const bodyG = c.b.build();
+    const bodyM = new T.MeshLambertMaterial({ vertexColors: true, emissive: new T.Color(0, 0, 0) });
+    const body = new T.Mesh(bodyG, bodyM); body.castShadow = true; body.receiveShadow = true; grp.add(body);
+    const wlM = new T.MeshBasicMaterial({ color: WIN_LIT }), wdM = new T.MeshBasicMaterial({ color: WIN_DIM });
+    const wlG = c.wl.build(); const wl = wlG ? new T.Mesh(wlG, wlM) : null; if (wl) grp.add(wl);
+    const wdG = c.wd.build(); const wd = wdG ? new T.Mesh(wdG, wdM) : null; if (wd) grp.add(wd);
+    const glG = c.gl.build(); let gl = null;
+    if (glG) { gl = new T.Mesh(glG, lambertVC({ transparent: true, opacity: .5, depthWrite: false })); grp.add(gl); }
+    [body, wl, wd, gl].forEach(m => { if (m) { m.userData.idx = i; hitMeshes.push(m); } });
+    // 旗子（完成後出現）
+    const fb = new Baker();
+    fb.cyl(.025, .03, 1.2, 0xffffff, 0, 0, 0, 6); fb.box(.42, .27, .03, BUILD_META[i].flag, .23, .82, 0); fb.sph(.055, 0xffd35c, 0, 1.22, 0, 6);
+    fb.box(.42, .06, .035, 0xffffff, .23, .82, 0);
+    const flag = new T.Mesh(fb.build(), lambertVC()); flag.position.set(c.doorX - .85, 0, c.front + .32); flag.visible = false; flag.castShadow = true; grp.add(flag);
+    const check = new T.Sprite(new T.SpriteMaterial({ map: checkTex, depthWrite: false })); check.scale.set(.001, .001, 1); check.position.set(c.doorX - .85, 1.75, c.front + .32); check.visible = false; grp.add(check);
+    // 世界座標的煙囪位置
+    const cs = Math.cos(phi), sn = Math.sin(phi);
+    const chims = c.chim.map(p => new T.Vector3(x + p[0] * cs + p[2] * sn, p[1], z - p[0] * sn + p[2] * cs));
+    const W2 = (p) => [x + p[0] * cs + p[2] * sn, p[1], z - p[0] * sn + p[2] * cs];
+    const warm = [0xffd27a, 0xffb36a, 0xff9fbd, 0x9fe3ff, 0xffe9a0];
+    c.wg.forEach(p => { const w = W2(p); deco.push({ x: w[0], y: w[1], z: w[2], size: (p[4] || 1.15), col: 0xffc766, a: .85, bi: i, dim: !p[3] }); });
+    c.bulbs.forEach((p, k) => { const w = W2(p); deco.push({ x: w[0], y: w[1], z: w[2], size: .42, col: warm[k % 5], a: 1, tw: 1 }); });
+    const topW = new T.Vector3(x, c.topY, z);
+    // 路徑終點：門口前
+    const dx = Math.sin(phi), dz = Math.cos(phi);
+    const lx = c.doorX, lz = c.front - .02;
+    const doorW = new T.Vector3(x + lx * cs + lz * sn, 0, z - lx * sn + lz * cs);
+    // 陰影橢圓：用本地 bounding box
+    const bb = bodyG.boundingBox;
+    const sc = new T.Vector3((bb.min.x + bb.max.x) / 2, 0, (bb.min.z + bb.max.z) / 2);
+    const scW = new T.Vector3(x + sc.x * cs + sc.z * sn, 0, z - sc.x * sn + sc.z * cs);
+    const info = {
+      i, group: grp, body, wl, wd, gl, wlM, wdM, bodyM, flag, check, chims, topW, doorW, phi, pos: new T.Vector3(x, 0, z), front: c.front, doorX: c.doorX,
+      topY: c.topY, hover: 0, flash: -9, doneT: -9, done: false, dx, dz, height: c.topY,
+      shadow: { x: scW.x, z: scW.z, sx: (bb.max.x - bb.min.x) * 1.22 + .6, sz: (bb.max.z - bb.min.z) * 1.3 + .6, rot: phi }
+    };
+    B.push(info);
+    registerObj('building' + (i + 1), x, z, 2.4, bb.min.y);
+  }
+}
+function buildPaths() {
+  B.forEach((b, i) => {
+    const d = new T.Vector3(b.dx, 0, b.dz);
+    const u = b.pos.clone().normalize().multiplyScalar(PLAZA_R - .35);
+    const e = b.doorW.clone();
+    const mid = u.clone().add(e).multiplyScalar(.5);
+    const perp = new T.Vector3(-d.z, 0, d.x);
+    const bend = (i % 2 ? 1 : -1) * rr(1.1, 1.7);
+    const c1 = mid.clone().addScaledVector(perp, bend);
+    const pts = [];
+    const N = 30;
+    for (let k = 0; k <= N; k++) {
+      const t = k / N, a = 1 - t;
+      const x = a * a * u.x + 2 * a * t * c1.x + t * t * e.x, z = a * a * u.z + 2 * a * t * c1.z + t * t * e.z;
+      pts.push({ x, z, w: 1 });
+    }
+    pathLines.push(pts);
+    ribbon(pts, 1.2, .014, 0x8a84bd);
+    ribbon(pts, .94, .02, 0xbab5e2);
+    // 供避讓用的取樣點（略過最後一小段，那段屬於自己的建築）
+    for (let k = 0; k < pts.length; k += 2) pathSamples.push({ x: pts[k].x, z: pts[k].z });
+  });
+}
+
+// ---------- 靜態裝飾（合併成少數 mesh） ----------
+const SC = new Baker(), SCG = new Baker();
+function addPine(x, z, s) {
+  SC.cyl(.12 * s, .15 * s, .4 * s, 0x7a5232, x, 0, z, 7);
+  const tiers = [[.3, .95, .8, 0x2b9b61], [.85, .9, .62, 0x34aa6b], [1.38, .85, .44, 0x3fb976]];
+  tiers.forEach(t => { SC.cone(t[2] * s, t[1] * s, t[3], x, t[0] * s, z, 8); snowTier(SC, x, t[0] * s, z, t[2] * s, t[1] * s); });
+  SC.sph(.06 * s, 0xffffff, x, 2.28 * s, z, 5);
+}
+function addRoundTree(x, z, s) {
+  SC.cyl(.1 * s, .13 * s, .5 * s, 0x7a5232, x, 0, z, 7);
+  SC.sph(.62 * s, 0x2fa468, x, .5 * s + .62 * s * 1.05, z, 8, { sy: 1.1 });
+  SC.sph(.5 * s, 0xffffff, x, .5 * s + 1.5 * s * .98, z, 7, { sy: .5 });
+  SC.sph(.12 * s, 0xffffff, x + .5 * s, .85 * s, z + .1 * s, 5, { sy: .8 });
+}
+function addSnowman(x, z, yaw) {
+  const cs = Math.cos(yaw), sn = Math.sin(yaw);
+  const P = (lx, lz) => [x + lx * cs + lz * sn, z - lx * sn + lz * cs];
+  SC.sph(.4, 0xffffff, x, .4, z, 8); SC.sph(.29, 0xffffff, x, .88, z, 8); SC.sph(.2, 0xffffff, x, 1.27, z, 8);
+  const n = P(0, .22); SC.cone(.045, .2, 0xff8a2a, n[0], 1.27 - .02, n[1], 6, { rx: Math.PI / 2 + 0, ry: yaw }); // 胡蘿蔔鼻（稍後以位置微調）
+  const e1 = P(-.08, .17), e2 = P(.08, .17); SC.sph(.025, 0x23303f, e1[0], 1.33, e1[1], 4); SC.sph(.025, 0x23303f, e2[0], 1.33, e2[1], 4);
+  [.95, .8, .65].forEach(y => { const b = P(0, .29); SC.sph(.03, 0x23303f, b[0], y, b[1], 4); });
+  SC.cyl(.15, .15, .22, 0x2b3445, x, 1.4, z, 8); SC.cyl(.24, .24, .035, 0x2b3445, x, 1.4, z, 8);
+  SC.cyl(.23, .23, .07, 0xe8505b, x, 1.06, z, 8);
+  const l = P(-.34, 0), r = P(.34, 0);
+  SC.cyl(.018, .018, .55, 0x7a5232, l[0], .85, l[1], 4, { rz: .9 + 0, ry: yaw }); SC.cyl(.018, .018, .55, 0x7a5232, r[0], .85, r[1], 4, { rz: -.9, ry: yaw });
+}
+function addLamp(x, z, ang) {
+  SC.cyl(.13, .15, .16, 0x2c7d58, x, 0, z, 8);
+  SC.cyl(.045, .05, 1.55, 0x3fae7a, x, 0, z, 8);
+  SC.cone(.18, .15, 0x2c7d58, x, 1.78, z, 4, { ry: Math.PI / 4 });
+  SCG.box(.2, .26, .2, 0xfff0a0, x, 1.52, z); deco.push({ x, y: 1.52, z, size: 1.9, col: 0xffd890, a: .9 });
+  SC.box(.26, .05, .26, 0x2c7d58, x, 1.47, z);
+  for (let k = 0; k < 5; k++) { const d = .1 + k * .1; SC.box(.1, .13, .02, k % 2 ? 0xffffff : 0xe8505b, x + Math.cos(ang) * d, 1.04, z - Math.sin(ang) * d, { ry: ang }); }
+}
+function addFence(x, z, ang) {
+  SC.box(.1, .5, .07, 0xffffff, x, 0, z, { ry: ang });
+  SC.cone(.07, .1, 0xffffff, x, .5, z, 4, { ry: ang + Math.PI / 4 });
+}
+function buildScenery() {
+  // 柵欄（沿外圍幾段）
+  [[.1, 6], [.5, 6], [.9, 6], [1.3, 6], [1.7, 6], [1.9, 5]].forEach(() => { });
+  const runs = [0, 2, 4, 6, 8].map(k => (130 + k * 31.11 + 15) * Math.PI / 180);
+  runs.forEach(a0 => {
+    const pts = [];
+    for (let k = -3; k <= 3; k++) { const a = a0 + k * .042; pts.push([RX * .835 * Math.cos(a), RZ * .835 * Math.sin(a)]); }
+    const ok = pts.every(p => freeSpot(p[0], p[1], .15, .2));
+    if (!ok) return;
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[k], q = pts[Math.min(pts.length - 1, k + 1)], pr = pts[Math.max(0, k - 1)];
+      const ang = Math.atan2(-(q[1] - pr[1]), q[0] - pr[0]);
+      addFence(p[0], p[1], ang);
+      if (k < pts.length - 1) {
+        const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2, len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        const ra = Math.atan2(-(q[1] - p[1]), q[0] - p[0]);
+        SC.box(len, .07, .05, 0xffffff, mx, .14, mz, { ry: ra }); SC.box(len, .07, .05, 0xffffff, mx, .34, mz, { ry: ra });
+      }
+      registerObj('fence', p[0], p[1], .15, 0);
+    }
+  });
+  // 路燈：沿小路旁
+  let lamps = 0;
+  for (let i = 0; i < 10 && lamps < 8; i++) {
+    const pts = pathLines[i], k = Math.floor(pts.length * .52), a = pts[k], b = pts[k + 1];
+    let tx = b.x - a.x, tz = b.z - a.z; const l = Math.hypot(tx, tz); tx /= l; tz /= l;
+    const side = (i % 2 ? 1 : -1) * 1.3;
+    const x = a.x - tz * side, z = a.z + tx * side;
+    if (!freeSpot(x, z, .3, .2)) continue;
+    addLamp(x, z, rr(0, TAU)); registerObj('lamp', x, z, .3, 0); lamps++;
+  }
+  // 雪人 ×3：靠近指定建築
+  [1, 4, 8].forEach(bi => {
+    for (let t = 0; t < 80; t++) {
+      const a = rr(0, TAU), d = rr(2.9, 3.9), x = B[bi].pos.x + Math.cos(a) * d, z = B[bi].pos.z + Math.sin(a) * d;
+      if (!freeSpot(x, z, .5, .35)) continue;
+      addSnowman(x, z, Math.atan2(-x, -z) + rr(-.5, .5)); registerObj('snowman', x, z, .5, 0); break;
+    }
+  });
+  for (let t = 0, n = 0; n < 5 && t < 400; t++) {
+    const x = rr(-RX, RX) * .9, z = rr(-RZ, RZ) * .9; if (!freeSpot(x, z, .5, .3)) continue;
+    const ry = rr(0, 3), s = rr(.45, .6);
+    SC.box(s, s, s, 0xb8844f, x, 0, z, { ry }); SC.box(s * 1.04, .05, s * 1.04, 0x8a5f34, x, s - .02, z, { ry }); SC.box(s * .9, .1, s * .9, 0xffffff, x, s + .03, z, { ry });
+    if (n % 2 === 0) SC.box(s * .7, s * .7, s * .7, 0xd09a5f, x + s * .2, s + .08, z - s * .1, { ry: ry + .5 });
+    registerObj('crate', x, z, s * .85, 0); n++;
+  }
+  // 鏟雪與堆雪人的小精靈位置（先留位）
+  elfSpots = [];
+  [[2, 3.2], [7, 3.1], [5, 3.3]].forEach(s => {
+    for (let t = 0; t < 120; t++) {
+      const a = rr(0, TAU), d = s[1] + rr(0, .8), x = B[s[0]].pos.x + Math.cos(a) * d, z = B[s[0]].pos.z + Math.sin(a) * d;
+      if (!freeSpot(x, z, .4, .3)) continue;
+      registerObj('elfspot', x, z, .4, 0); elfSpots.push({ x, z }); break;
+    }
+  });
+  // 樹：10 針葉 + 7 圓形
+  let cone = 0, round = 0, tries = 0;
+  while ((cone < 14 || round < 8) && tries++ < 2500) {
+    const isCone = cone < 14 && (round >= 8 || R() < .6);
+    const s = isCone ? rr(.85, 1.25) : rr(.8, 1.15), r = isCone ? .78 * s : .66 * s;
+    const ang = rr(0, TAU), kk = rr(.45, .92);
+    const x = Math.cos(ang) * RX * kk, z = Math.sin(ang) * RZ * kk;
+    if (!freeSpot(x, z, r, .3)) continue;
+    if (isCone) { addPine(x, z, s); cone++; } else { addRoundTree(x, z, s); round++; }
+    registerObj(isCone ? 'pine' : 'roundtree', x, z, r, 0);
+  }
+  const sm = new T.Mesh(SC.build(), lambertVC()); sm.castShadow = true; sm.receiveShadow = true; scene.add(sm);
+  const gg = SCG.build(); if (gg) scene.add(new T.Mesh(gg, new T.MeshBasicMaterial({ vertexColors: true })));
+}
+let elfSpots = [];
+
+// ---------- 中央聖誕樹與營火 ----------
+function buildTree() {
+  const b = new Baker();
+  b.cyl(.34, .42, .85, 0x7a5232, 0, 0, 0, 8);
+  const tiers = [
+    { y0: .75, h: 2.3, r: 1.75, c: 0x2b9b61 }, { y0: 2.3, h: 2.1, r: 1.4, c: 0x33a96b },
+    { y0: 3.75, h: 1.9, r: 1.05, c: 0x3dba76 }, { y0: 5.05, h: 1.6, r: .7, c: 0x47c982 }];
+  tiers.forEach(t => {
+    b.cone(t.r, t.h, t.c, 0, t.y0, 0, 10);
+    snowTier(b, 0, t.y0, 0, t.r, t.h);
+    for (let k = 0; k < 9; k++) { const a = k / 9 * TAU + t.y0; b.sph(.14, 0xffffff, Math.cos(a) * t.r * .96, t.y0 + .06, Math.sin(a) * t.r * .96, 5, { sy: .7 }); }
+  });
+  const body = new T.Mesh(b.build(), lambertVC()); body.castShadow = true; body.receiveShadow = true;
+  const grp = new T.Group(); grp.add(body); scene.add(grp);
+  body.userData.idx = -1; hitMeshes.push(body);
+  // 星星
+  const sh = new T.Shape(); const n = 5;
+  for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * TAU + Math.PI / 2, rad = i % 2 ? .19 : .45; const px = Math.cos(a) * rad, py = Math.sin(a) * rad; if (i) sh.lineTo(px, py); else sh.moveTo(px, py); }
+  const sg = new T.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: false }); sg.translate(0, 0, -.07);
+  const starM = new T.MeshBasicMaterial({ color: 0xd9c47a });
+  const star = new T.Mesh(sg, starM); star.position.y = 6.95; grp.add(star); star.userData.idx = -1; hitMeshes.push(star);
+  // 燈泡：12 顆小的暖白燈（全部完成後亮）、24 顆彩色大燈（加分關每題一顆）
+  const base = [], bonus = [];
+  const bulbG = new T.SphereGeometry(1, 8, 6);
+  const mk = (pos, r, col) => {
+    const m = new T.MeshBasicMaterial({ color: col.clone().multiplyScalar(.5) });
+    const mesh = new T.Mesh(bulbG, m); mesh.position.copy(pos); mesh.scale.setScalar(r); grp.add(mesh); mesh.userData.idx = -1; hitMeshes.push(mesh);
+    return { mesh, mat: m, r, on: new T.Color(col), off: m.color.clone(), lit: 0, pop: 0, target: 0, pos };
+  };
+  const surf = (t, fr, ang, out) => { const rad = t.r * (1 - fr) + out; return new T.Vector3(Math.cos(ang) * rad, t.y0 + fr * t.h, Math.sin(ang) * rad); };
+  for (let k = 0; k < 12; k++) { const t = tiers[Math.floor(k / 3)]; base.push(mk(surf(t, .5, (k % 3) / 3 * TAU + k * .55, .05), .075, new T.Color(0xfff2b8))); }
+  const pal = [0xe8505b, 0x6ec5f2, 0xffc94d, 0xb58cff, 0xff9fbd, 0x3fe0a0];
+  for (let k = 0; k < 24; k++) { const t = tiers[Math.floor(k / 6)]; bonus.push(mk(surf(t, .2, (k % 6) / 6 * TAU + (Math.floor(k / 6) % 2) * .52, .1), .15, new T.Color(pal[k % 6]))); }
+  // 光暈
+  const glow = new PS(base.length + bonus.length + 1, { additive: true });
+  const all = base.concat(bonus);
+  all.forEach((o, i) => { glow.pos[i * 3] = o.pos.x; glow.pos[i * 3 + 1] = o.pos.y; glow.pos[i * 3 + 2] = o.pos.z; glow.col[i * 3] = o.on.r; glow.col[i * 3 + 1] = o.on.g; glow.col[i * 3 + 2] = o.on.b; });
+  const si = all.length; glow.pos[si * 3 + 1] = 6.95; glow.col[si * 3] = 1; glow.col[si * 3 + 1] = .85; glow.col[si * 3 + 2] = .35;
+  glow.aPos.needsUpdate = glow.aCol.needsUpdate = true; scene.add(glow.points);
+  treeGlow = glow;
+  treeObj = { grp, body, star, starM, base, bonus, all, starLit: 0, starTarget: 0 };
+  registerObj('tree', 0, 0, 1.9, 0);
+}
+function buildCampfire() {
+  const b = new Baker();
+  for (let k = 0; k < 4; k++) { const a = k / 4 * TAU + .4; b.cyl(.07, .07, .85, 0x6b4426, Math.cos(a) * .12, .09, Math.sin(a) * .12, 6, { rz: Math.PI / 2 - .35, ry: a + Math.PI / 2 }); }
+  for (let k = 0; k < 9; k++) { const a = k / 9 * TAU; b.sph(.14, k % 2 ? 0xaab4c2 : 0x8e9bad, Math.cos(a) * .58, .08, Math.sin(a) * .58, 5, { sy: .75 }); }
+  const grp = new T.Group(); grp.position.set(CF_X, 0, CF_Z);
+  const mesh = new T.Mesh(b.build(), lambertVC()); mesh.castShadow = true; grp.add(mesh); mesh.userData.idx = -1; hitMeshes.push(mesh);
+  const flames = [];
+  [[.26, .8, 0xff8a2a, 0, 0], [.2, .62, 0xffc23a, .06, .04], [.13, .42, 0xffeb8a, -.04, -.03]].forEach((f, i) => {
+    const m = new T.Mesh(new T.ConeGeometry(f[0], f[1], 7), new T.MeshBasicMaterial({ color: f[2], transparent: true, opacity: .95 }));
+    m.position.set(f[3], .1 + f[1] / 2, f[4]); m.userData.h = f[1]; m.userData.y = .1; m.userData.idx = -1; grp.add(m); flames.push(m); hitMeshes.push(m);
+  });
+  scene.add(grp);
+  fireLight = new T.PointLight(0xffa24a, .55, 10, 2); fireLight.position.set(CF_X, 1.1, CF_Z); scene.add(fireLight);
+  campfire = { grp, flames, big: 0, bigTarget: 0, acc: 0 };
+  registerObj('campfire', CF_X, CF_Z, .75, 0);
+}
+
+// ---------- 小精靈 ----------
+function elfGeo(body, hat) {
+  const b = new Baker();
+  b.box(.08, .14, .1, 0x39414f, -.07, 0, 0); b.box(.08, .14, .1, 0x39414f, .07, 0, 0);
+  b.cone(.21, .56, body, 0, .12, 0, 8);
+  b.cyl(.15, .18, .05, 0x3a2a1a, 0, .32, 0, 8);
+  b.cyl(.03, .03, .3, body, -.22, .3, 0, 5, { rz: .55 }); b.cyl(.03, .03, .3, body, .22, .3, 0, 5, { rz: -.55 });
+  b.sph(.14, 0xffdcb8, 0, .78, 0, 7);
+  b.sph(.02, 0x23303f, -.05, .8, .125, 4); b.sph(.02, 0x23303f, .05, .8, .125, 4);
+  b.cone(.17, .4, hat, 0, .84, 0, 7);
+  b.sph(.055, 0xffffff, 0, 1.25, 0, 5);
+  b.cyl(.17, .17, .05, 0xffffff, 0, .86, 0, 7);
+  return b.build();
+}
+function buildElves() {
+  const defs = [
+    { b: 0xe8505b, h: 0xe8505b, type: 'walk', path: 0 }, { b: 0x3fbf8f, h: 0x2fa86a, type: 'walk', path: 4 },
+    { b: 0x8e6bd8, h: 0x8e6bd8, type: 'walk', path: 7 }, { b: 0xe8505b, h: 0x3fbf8f, type: 'shovel', spot: 0 },
+    { b: 0x3fbf8f, h: 0x8e6bd8, type: 'builder', spot: 1 }, { b: 0x8e6bd8, h: 0xe8505b, type: 'skate' }];
+  if (MOBILE) defs.splice(4, 1);
+  const shMat = shadowMat;
+  defs.forEach((d, i) => {
+    const root = new T.Group(); const body = new T.Mesh(elfGeo(d.b, d.h), lambertVC()); body.castShadow = true; root.add(body);
+    root.scale.setScalar(.72);
+    const sh = new T.Mesh(planeG, shMat); sh.rotation.x = -Math.PI / 2; sh.scale.set(.75, .75, 1); sh.position.y = .04; sh.renderOrder = 2; root.add(sh);
+    scene.add(root);
+    const e = { root, body, d, i, mode: 'walk', t: rr(0, 6), s: 0, dir: 1, pause: 0, dance: 0, lane: (i % 2 ? .18 : -.18), home: null, shovel: null };
+    if (d.type === 'walk') { e.pts = pathLines[d.path]; e.cum = [0]; for (let k = 1; k < e.pts.length; k++) e.cum.push(e.cum[k - 1] + Math.hypot(e.pts[k].x - e.pts[k - 1].x, e.pts[k].z - e.pts[k - 1].z)); e.len = e.cum[e.cum.length - 1]; e.s = rr(0, e.len); e.dir = R() < .5 ? 1 : -1; }
+    else if (d.type === 'skate') { e.home = { x: RINK_X + 1, z: RINK_Z }; root.position.set(RINK_X + 1, .05, RINK_Z); }
+    else {
+      const sp = elfSpots[d.spot] || { x: 3, z: 6 };
+      e.home = { x: sp.x, z: sp.z }; root.position.set(sp.x, 0, sp.z); root.rotation.y = Math.atan2(-sp.x, -sp.z) + 1.2;
+      if (d.type === 'shovel') {
+        const sb = new Baker(); sb.cyl(.025, .025, .9, 0x8a5a32, 0, 0, 0, 5); sb.box(.2, .05, .22, 0xc9d3de, 0, -.02, .02);
+        const sg = new T.Mesh(sb.build(), lambertVC()); sg.position.set(.28, .5, .22); sg.rotation.x = .9; root.add(sg); e.shovel = sg;
+      } else {
+        // 旁邊的小雪球
+        const sbm = new T.Mesh(new T.SphereGeometry(.3, 8, 6), new T.MeshLambertMaterial({ color: 0xffffff })); sbm.position.set(0, .3, .62); sbm.castShadow = true; root.add(sbm); e.ball = sbm;
+      }
+    }
+    elves.push(e);
+  });
+}
+function pathAt(e, s) {
+  let k = 1; while (k < e.cum.length - 1 && e.cum[k] < s) k++;
+  const t = (s - e.cum[k - 1]) / Math.max(1e-4, e.cum[k] - e.cum[k - 1]);
+  return { x: lerp(e.pts[k - 1].x, e.pts[k].x, t), z: lerp(e.pts[k - 1].z, e.pts[k].z, t), dx: e.pts[k].x - e.pts[k - 1].x, dz: e.pts[k].z - e.pts[k - 1].z };
+}
+const dancePos = (i, n) => { const a = (36 + 36 + i * (360 / 5)) * Math.PI / 180 + 0.0; return { x: Math.cos(a) * 3.05, z: Math.sin(a) * 3.05 }; };
+function updateElves(dt) {
+  elves.forEach((e, idx) => {
+    e.t += dt;
+    const r = e.root;
+    r.position.y = e.d.type === 'skate' && !state.allDone ? .05 : 0;
+    if (state.allDone) {
+      const tp = dancePos(idx, elves.length), dx = tp.x - r.position.x, dz = tp.z - r.position.z, dist = Math.hypot(dx, dz);
+      if (dist > .12) {
+        const sp = Math.min(dist, 5 * dt); r.position.x += dx / dist * sp; r.position.z += dz / dist * sp; r.rotation.y = Math.atan2(dx, dz);
+        e.body.position.y = Math.abs(Math.sin(e.t * 12)) * .06;
+      } else {
+        const ph = e.t * 5 + idx * 1.3; e.body.position.y = Math.abs(Math.sin(ph)) * .28;
+        r.rotation.y += dt * 3.2; e.body.rotation.z = Math.sin(ph) * .22; e.body.scale.y = 1 + Math.sin(ph * 2) * .05;
+      }
+      if (e.ball) e.ball.visible = false; if (e.shovel) e.shovel.visible = false;
+      return;
+    }
+    e.body.rotation.z = 0; e.body.scale.y = 1;
+    if (e.ball) e.ball.visible = true; if (e.shovel) e.shovel.visible = true;
+    if (e.d.type === 'walk') {
+      if (e.pause > 0) { e.pause -= dt; e.body.position.y = 0; return; }
+      e.s += e.dir * .95 * dt;
+      if (e.s > e.len) { e.s = e.len; e.dir = -1; e.pause = rr(1, 2.2); } else if (e.s < 0) { e.s = 0; e.dir = 1; e.pause = rr(1, 2.2); }
+      const p = pathAt(e, e.s), l = Math.hypot(p.dx, p.dz) || 1, nx = -p.dz / l, nz = p.dx / l;
+      r.position.set(p.x + nx * e.lane, 0, p.z + nz * e.lane); r.rotation.y = Math.atan2(p.dx * e.dir, p.dz * e.dir);
+      e.body.position.y = Math.abs(Math.sin(e.t * 8)) * .07; e.body.rotation.z = Math.sin(e.t * 8) * .06;
+    } else if (e.d.type === 'skate') {
+      const a = e.t * 1.1 + 1; r.position.x = RINK_X + Math.cos(a) * 1.0; r.position.z = RINK_Z + Math.sin(a) * 1.0; r.rotation.y = Math.atan2(-Math.sin(a), Math.cos(a));
+      e.body.rotation.z = .16; e.body.position.y = 0; e.body.rotation.x = Math.sin(e.t * 2.2) * .08;
+    } else if (e.d.type === 'shovel') {
+      const ph = e.t * 2.4; e.body.rotation.x = .18 + Math.sin(ph) * .16; e.body.position.y = 0;
+      e.shovel.rotation.x = .9 + Math.sin(ph) * .55; e.shovel.position.y = .5 - Math.max(0, Math.sin(ph)) * .08;
+    } else {
+      const ph = e.t * 3; e.body.position.y = Math.abs(Math.sin(ph)) * .08; e.body.rotation.x = Math.sin(ph) * .18;
+      if (e.ball) e.ball.rotation.x += dt * 1.2;
+    }
+  });
+}
+
+// ---------- 森林、遠山、摩天輪、雲霄飛車、薄霧 ----------
+function buildForest() {
+  const F = new Baker(), pts = [];
+  let tries = 0;
+  while (pts.length < 150 && tries++ < 4000) {
+    const a = rr(0, TAU), k = rr(1.1, 2.3), x = Math.cos(a) * RX * k, z = Math.sin(a) * RZ * k;
+    if (Math.hypot(x, z) > 62) continue;
+    if (pts.some(p => Math.hypot(p.x - x, p.z - z) < 2.6)) continue;
+    pts.push({ x, z, s: rr(1.5, 2.7) });
+  }
+  pts.forEach((p, i) => {
+    const y = groundH(p.x, p.z), s = p.s;
+    F.cyl(.14 * s, .18 * s, .5 * s, 0x4a3a45, p.x, y, p.z, 6);
+    [[.3, 1.0, .85, 0x1d5a66], [.9, .95, .66, 0x246b6e], [1.45, .9, .46, 0x2d7d78]].forEach(t => {
+      F.cone(t[2] * s, t[1] * s, t[3], p.x, y + t[0] * s, p.z, 7); snowTier(F, p.x, y + t[0] * s, p.z, t[2] * s, t[1] * s);
+      for (let q = 0; q < 4; q++) { const aa = q / 4 * TAU + i; F.sph(.13 * s, 0xf2eeff, p.x + Math.cos(aa) * t[2] * s * .72, y + t[0] * s + .16 * s, p.z + Math.sin(aa) * t[2] * s * .72, 5, { sy: .7 }); }
+    });
+    if (i % 3 === 0) for (let q = 0; q < 9; q++) {
+      const f = q / 9, rad = (.85 * (1 - f * .85)) * s * .75, ang = q * 1.9 + i;
+      deco.push({ x: p.x + Math.cos(ang) * rad, y: y + (.4 + f * 2.4) * s, z: p.z + Math.sin(ang) * rad, size: .5, col: [0xffd27a, 0xff9fbd, 0x9fe3ff, 0xffb36a][q % 4], a: .95, tw: 1 });
+    }
+  });
+  const fm = new T.Mesh(F.build(), lambertVC()); fm.castShadow = false; scene.add(fm);
+}
+function buildBackdrop() {
+  const mb = new Baker();
+  for (let i = 0; i < 24; i++) {
+    const a = i / 24 * TAU + rr(-.1, .1), d = rr(92, 125), h = rr(24, 44), rad = rr(15, 24);
+    const x = Math.cos(a) * d, z = Math.sin(a) * d;
+    if (z > 35) continue;
+    mb.cone(rad, h, 0x4c4a8c, x, -3, z, 6); mb.cone(rad * .4, h * .4 + 1, 0xcfc8ff, x, -3 + h * .6, z, 6);
+  }
+  scene.add(new T.Mesh(mb.build(), lambertVC({ fog: true })));
+  // 摩天輪（緩慢轉動，輪廓有燈）
+  const wg = new T.Group(); wg.position.set(-46, 0, -72);
+  const dark = new T.MeshBasicMaterial({ color: 0x3f3478 });
+  const wheel = new T.Group(); wheel.position.y = 13; wg.add(wheel);
+  wheel.add(new T.Mesh(new T.TorusGeometry(11, .22, 6, 48), dark)); wheel.add(new T.Mesh(new T.TorusGeometry(6, .12, 5, 36), dark));
+  const gond = [], glow = new PS(60, { additive: true });
+  for (let k = 0; k < 12; k++) {
+    const a = k / 12 * TAU;
+    const sp = new T.Mesh(new T.BoxGeometry(11, .12, .12), dark); sp.position.set(Math.cos(a) * 5.5, Math.sin(a) * 5.5, 0); sp.rotation.z = a; wheel.add(sp);
+    const gd = new T.Mesh(new T.BoxGeometry(1.5, 1.1, 1.1), new T.MeshBasicMaterial({ color: k % 2 ? 0xff9a6a : 0xff8fb5 })); gd.position.set(Math.cos(a) * 11, Math.sin(a) * 11, 0); wheel.add(gd); gond.push(gd);
+  }
+  for (let k = 0; k < 48; k++) { const a = k / 48 * TAU; glow.pos[k * 3] = Math.cos(a) * 11; glow.pos[k * 3 + 1] = Math.sin(a) * 11; glow.pos[k * 3 + 2] = 0; glow.size[k] = 1.5; glow.alpha[k] = .9; const c = new T.Color(k % 2 ? 0xffd27a : 0xff9fd0); glow.col[k * 3] = c.r; glow.col[k * 3 + 1] = c.g; glow.col[k * 3 + 2] = c.b; }
+  for (let k = 0; k < 12; k++) { glow.pos[(48 + k) * 3] = Math.cos(k / 12 * TAU) * 11; glow.pos[(48 + k) * 3 + 1] = Math.sin(k / 12 * TAU) * 11; glow.size[48 + k] = 3.2; glow.alpha[48 + k] = .35; glow.col[(48 + k) * 3] = 1; glow.col[(48 + k) * 3 + 1] = .7; glow.col[(48 + k) * 3 + 2] = .5; }
+  glow.aPos.needsUpdate = glow.aSize.needsUpdate = glow.aAlpha.needsUpdate = glow.aCol.needsUpdate = true; wheel.add(glow.points);
+  [-1, 1].forEach(s => { const leg = new T.Mesh(new T.BoxGeometry(.6, 15, .6), dark); leg.position.set(s * 4.6, 6.5, 0); leg.rotation.z = -s * .3; wg.add(leg); });
+  scene.add(wg); ferris = { wheel, gond };
+  // 雲霄飛車剪影
+  const cg = new T.Group(); cg.position.set(52, 0, -74);
+  const cp = [[-24, 3], [-18, 14], [-12, 3], [-6, 9], [0, 2.5], [6, 16], [12, 5], [18, 11], [24, 3]].map(p => new T.Vector3(p[0], p[1], Math.sin(p[0] * .2) * 3));
+  const curve = new T.CatmullRomCurve3(cp);
+  cg.add(new T.Mesh(new T.TubeGeometry(curve, 140, .3, 4), dark));
+  for (let k = 0; k <= 30; k++) { const pt = curve.getPoint(k / 30); const sp = new T.Mesh(new T.BoxGeometry(.25, pt.y, .25), dark); sp.position.set(pt.x, pt.y / 2, pt.z); cg.add(sp); }
+  const cglow = new PS(40, { additive: true });
+  for (let k = 0; k < 40; k++) { const pt = curve.getPoint(k / 39); cglow.pos[k * 3] = pt.x; cglow.pos[k * 3 + 1] = pt.y + .4; cglow.pos[k * 3 + 2] = pt.z; cglow.size[k] = 1.3; cglow.alpha[k] = .8; cglow.col[k * 3] = 1; cglow.col[k * 3 + 1] = .8; cglow.col[k * 3 + 2] = .45; }
+  cglow.aPos.needsUpdate = cglow.aSize.needsUpdate = cglow.aAlpha.needsUpdate = cglow.aCol.needsUpdate = true; cg.add(cglow.points);
+  scene.add(cg);
+  // 低矮薄霧
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(190,160,235,.9)'); gr.addColorStop(1, 'rgba(190,160,235,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const tex = new T.CanvasTexture(c);
+  for (let i = 0; i < (MOBILE ? 12 : 22); i++) {
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, opacity: rr(.1, .17), depthWrite: false }));
+    const a = rr(0, TAU), d = rr(10, 55), s = rr(16, 28); sp.scale.set(s, s * .35, 1); sp.position.set(Math.cos(a) * d, rr(.7, 1.8), Math.sin(a) * d * .85);
+    sp.userData.base = sp.position.clone(); sp.userData.ph = rr(0, 6); scene.add(sp); mists.push(sp);
+  }
+}
+
+// ---------- 粒子 ----------
+function buildParticles() {
+  smokePS = new PS(MOBILE ? 80 : 150); scene.add(smokePS.points);
+  starPS = new PS(120, { star: true, gravity: -1.6 }); scene.add(starPS.points);
+  sparkPS = new PS(80, { additive: true, gravity: .5 }); scene.add(sparkPS.points);
+  const n = MOBILE ? 170 : 380;
+  snowPS = new PS(n); snowPS.points.renderOrder = 5;
+  for (let i = 0; i < n; i++) {
+    snowPS.pos[i * 3] = rr(-27, 27); snowPS.pos[i * 3 + 1] = rr(-6, 24); snowPS.pos[i * 3 + 2] = rr(-24, 24);
+    snowPS.vel[i * 3 + 1] = -rr(.8, 1.9); snowPS.vel[i * 3] = rr(-.3, .3); snowPS.vel[i * 3 + 2] = i % 7;
+    snowPS.size[i] = rr(.11, .22); snowPS.alpha[i] = rr(.55, .95); snowPS.age[i] = 0; snowPS.life[i] = 1e9;
+    snowPS.col[i * 3] = snowPS.col[i * 3 + 1] = snowPS.col[i * 3 + 2] = 1;
+  }
+  snowPS.aCol.needsUpdate = snowPS.aSize.needsUpdate = snowPS.aAlpha.needsUpdate = true;
+  scene.add(snowPS.points);
+}
+function updateSnow(dt) {
+  const n = snowPS.n;
+  for (let i = 0; i < n; i++) {
+    snowPS.pos[i * 3 + 1] += snowPS.vel[i * 3 + 1] * dt;
+    snowPS.pos[i * 3] += (snowPS.vel[i * 3] + Math.sin(time * .8 + i) * .25) * dt;
+    if (snowPS.pos[i * 3 + 1] < -6) { snowPS.pos[i * 3 + 1] = 24; snowPS.pos[i * 3] = rr(-27, 27); snowPS.pos[i * 3 + 2] = rr(-24, 24); }
+  }
+  for (let i = 0; i < n; i += 6) snowPS.alpha[i] = clamp(.45 + .6 * Math.sin(time * 4 + i), .15, 1);
+  snowPS.aPos.needsUpdate = snowPS.aAlpha.needsUpdate = true;
+}
+function mkFixed(n, additive, star) { const p = new PS(n, { additive, star }); for (let i = 0; i < n; i++) { p.age[i] = 0; p.life[i] = 1e9; } return p; }
+function buildDeco() {
+  const n = deco.length; decoPS = mkFixed(n, true);
+  const c = new T.Color();
+  deco.forEach((d, i) => { decoPS.pos[i * 3] = d.x; decoPS.pos[i * 3 + 1] = d.y; decoPS.pos[i * 3 + 2] = d.z; decoPS.size[i] = d.size; c.setHex(d.col); decoPS.col[i * 3] = c.r; decoPS.col[i * 3 + 1] = c.g; decoPS.col[i * 3 + 2] = c.b; decoPS.alpha[i] = d.a; });
+  decoPS.aPos.needsUpdate = decoPS.aSize.needsUpdate = decoPS.aCol.needsUpdate = decoPS.aAlpha.needsUpdate = true; decoPS.points.renderOrder = 3; scene.add(decoPS.points);
+  // 螢火蟲、漂浮光球、雪地閃光、往上飄的小星星
+  const col = new T.Color();
+  fliesPS = mkFixed(MOBILE ? 24 : 46, true); fliesPS.base = [];
+  for (let i = 0; i < fliesPS.n; i++) { fliesPS.base.push([rr(-26, 26), rr(.8, 5), rr(-22, 22)]); fliesPS.size[i] = .42; col.setHex(pick([0xffd86a, 0xffe9a0, 0xffc060])); fliesPS.col[i * 3] = col.r; fliesPS.col[i * 3 + 1] = col.g; fliesPS.col[i * 3 + 2] = col.b; }
+  fliesPS.aCol.needsUpdate = fliesPS.aSize.needsUpdate = true; scene.add(fliesPS.points);
+  orbsPS = mkFixed(10, true); orbsPS.base = [];
+  for (let i = 0; i < 10; i++) { orbsPS.base.push([rr(-22, 22), rr(1, 8), rr(-18, 18)]); orbsPS.size[i] = rr(1.3, 2.2); col.setHex(pick([0xffd0f0, 0xc8d8ff, 0xfff0b0, 0xd8c0ff])); orbsPS.col[i * 3] = col.r; orbsPS.col[i * 3 + 1] = col.g; orbsPS.col[i * 3 + 2] = col.b; }
+  orbsPS.aCol.needsUpdate = orbsPS.aSize.needsUpdate = true; scene.add(orbsPS.points);
+  const gn = MOBILE ? 120 : 240; glintPS = mkFixed(gn, true);
+  for (let i = 0; i < gn; i++) { const a = rr(0, TAU), r = Math.sqrt(R()) * 36; glintPS.pos[i * 3] = Math.cos(a) * r; glintPS.pos[i * 3 + 1] = .08; glintPS.pos[i * 3 + 2] = Math.sin(a) * r; glintPS.size[i] = rr(.14, .26); glintPS.col[i * 3] = .85; glintPS.col[i * 3 + 1] = .85; glintPS.col[i * 3 + 2] = 1; }
+  glintPS.aPos.needsUpdate = glintPS.aSize.needsUpdate = glintPS.aCol.needsUpdate = true; scene.add(glintPS.points);
+  ambStarPS = new PS(30, { additive: true, star: true }); scene.add(ambStarPS.points);
+}
+let ambAcc = 0;
+function updateAmbient(dt) {
+  fliesPS.base.forEach((b, i) => { fliesPS.pos[i * 3] = b[0] + Math.sin(time * .4 + i) * 1.4; fliesPS.pos[i * 3 + 1] = b[1] + Math.sin(time * .7 + i * 2) * .5; fliesPS.pos[i * 3 + 2] = b[2] + Math.cos(time * .35 + i * 1.3) * 1.4; fliesPS.alpha[i] = .25 + .75 * Math.pow(.5 + .5 * Math.sin(time * 1.6 + i * 2.1), 2); });
+  fliesPS.aPos.needsUpdate = fliesPS.aAlpha.needsUpdate = true;
+  orbsPS.base.forEach((b, i) => { orbsPS.pos[i * 3] = b[0] + Math.sin(time * .2 + i) * 2; orbsPS.pos[i * 3 + 1] = b[1] + Math.sin(time * .3 + i * 3) * 1.2; orbsPS.pos[i * 3 + 2] = b[2] + Math.cos(time * .25 + i) * 2; orbsPS.alpha[i] = .22 + .1 * Math.sin(time + i); });
+  orbsPS.aPos.needsUpdate = orbsPS.aAlpha.needsUpdate = true;
+  for (let i = 0; i < glintPS.n; i++) glintPS.alpha[i] = Math.pow(Math.max(0, Math.sin(time * 1.8 + i * 1.7)), 10);
+  glintPS.aAlpha.needsUpdate = true;
+  const hid = (b) => b.dim && !state.done[b.bi] ? 0 : 1;
+  const dn = deco.length;
+  for (let i = 0; i < dn; i++) {
+    const d = deco[i];
+    let a = d.a;
+    if (d.tw) a *= .72 + .28 * Math.sin(time * 2.2 + i * 1.7);
+    if (d.bi !== undefined) { const bb = B[d.bi]; a *= d.dim ? (bb.done ? 1 : 0) : (1 + bb.hover * .35); }
+    decoPS.alpha[i] = a;
+  }
+  decoPS.aAlpha.needsUpdate = true;
+  ambAcc += dt;
+  while (ambAcc > .8) { ambAcc -= .8; const a = rr(0, TAU), r = rr(2, 26); ambStarPS.spawn(Math.cos(a) * r, rr(.5, 2), Math.sin(a) * r * .8, rr(-.1, .1), rr(.5, .9), rr(-.1, .1), 6, .55, .3, new T.Color(0xffe9a0), .9); }
+  ambStarPS.update(dt);
+}
+const SMOKE_C = new T.Color(0xeee6ff), STAR_COLS = [0xff5d73, 0xffd23f, 0x3ddc97, 0x5ec8ff, 0xc08bff, 0xff9fd0].map(c => new T.Color(c));
+let smokeAcc = 0, starAcc = 0;
+function updateEmitters(dt) {
+  smokeAcc += dt;
+  const step = 1 / 2.6;
+  while (smokeAcc > step) {
+    smokeAcc -= step;
+    B.forEach(b => b.chims.forEach(p => smokePS.spawn(p.x + rr(-.05, .05), p.y, p.z + rr(-.05, .05), rr(.1, .3), rr(.5, .75), rr(-.05, .1), 3.4, .45, 1.5, SMOKE_C, .75)));
+  }
+  smokePS.update(dt);
+  starAcc += dt;
+  const sstep = 1 / 9;
+  while (starAcc > sstep) {
+    starAcc -= sstep;
+    B.forEach(b => { if (b.done) { const a = rr(0, TAU), d = rr(.1, .7); starPS.spawn(b.topW.x + Math.cos(a) * d, b.topW.y + .3, b.topW.z + Math.sin(a) * d, Math.cos(a) * rr(.2, .8), rr(1.8, 3.2), Math.sin(a) * rr(.2, .8), rr(1.1, 1.7), .5, .22, pick(STAR_COLS), 1); } });
+  }
+  starPS.update(dt);
+  campfire.big = lerp(campfire.big, campfire.bigTarget, Math.min(1, dt * 2.5));
+  campfire.acc += dt * (14 + campfire.big * 40);
+  while (campfire.acc > 1) {
+    campfire.acc -= 1;
+    sparkPS.spawn(CF_X + rr(-.12, .12), .5 + rr(0, .25), CF_Z + rr(-.12, .12), rr(-.3, .3), rr(.8, 1.8) * (1 + campfire.big * .5), rr(-.3, .3), rr(.7, 1.4), .13, .03, new T.Color(pick([0xffb347, 0xffd37a, 0xff8a2a])), 1);
+  }
+  sparkPS.update(dt);
+}
+
+/* =====================================================================
+   3D 引擎（Part 3）：初始化、陰影、標籤、相機、輸入、主迴圈、對外 API
+   ===================================================================== */
+let checkTex, shadowMat, planeG;
+const BONUS_LABEL_Y = 8.1;
+let treeLight;
+
+function buildShadows() {
+  const list = [];
+  B.forEach(b => list.push(b.shadow));
+  list.push({ x: 0, z: 0, sx: 4.2, sz: 4.2, rot: 0 });
+  list.push({ x: CF_X, z: CF_Z, sx: 1.9, sz: 1.9, rot: 0 });
+  placed.forEach(p => { if (['pine', 'roundtree'].includes(p.name)) list.push({ x: p.x + .12, z: p.z + .1, sx: p.r * 2.5, sz: p.r * 2.5, rot: 0 }); else if (p.name === 'snowman') list.push({ x: p.x, z: p.z, sx: 1.4, sz: 1.4, rot: 0 }); else if (p.name === 'lamp') list.push({ x: p.x, z: p.z, sx: .8, sz: .8, rot: 0 }); });
+  shadowInst = new T.InstancedMesh(planeG, shadowMat, list.length);
+  const m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), p = new T.Vector3(), s = new T.Vector3();
+  list.forEach((o, i) => { e.set(-Math.PI / 2, 0, o.rot, 'YXZ'); e.set(-Math.PI / 2, 0, 0); q.setFromEuler(e); const qy = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), o.rot); q.premultiply(qy); m.compose(p.set(o.x, .035, o.z), q, s.set(o.sx, o.sz, 1)); shadowInst.setMatrixAt(i, m); });
+  shadowInst.instanceMatrix.needsUpdate = true; shadowInst.renderOrder = 2; shadowInst.frustumCulled = false;
+  scene.add(shadowInst);
+}
+
+function buildLabels() {
+  for (let i = 0; i < 11; i++) {
+    const el = document.createElement('div'); el.className = 'lab' + (i === 10 ? ' bonus locked' : '');
+    el.innerHTML = i === 10 ? '<span class="n">★</span><span class="t">BONUS</span><i class="pin"></i>' : '<span class="n">' + (i + 1) + '</span><span class="tick">✓</span><i class="pin"></i>';
+    labelsEl.appendChild(el); labels.push(el); labelScr.push({ x: -999, y: -999, vis: false, s: 1 });
+  }
+}
+function labelWorld(i, out) {
+  if (i === 10) return out.set(0, BONUS_LABEL_Y + Math.sin(time * 1.6 + 2) * .16, 0);
+  const b = B[i]; return out.set(b.topW.x, b.topY + .95 + Math.sin(time * 1.6 + i * .7) * .16, b.topW.z);
+}
+function updateLabels() {
+  for (let i = 0; i < 11; i++) {
+    labelWorld(i, tmpV); const d = camera.position.distanceTo(tmpV); tmpV.project(camera);
+    const vis = tmpV.z < 1 && tmpV.z > -1 && labelsVisible;
+    const x = (tmpV.x * .5 + .5) * W, y = (-tmpV.y * .5 + .5) * H;
+    const hv = (i === 10 ? hoverIdx === -1 : hoverIdx === i) ? 1.28 : 1;
+    const s = clamp(fit.dist / d, .78, 1.22) * hv * (W < 560 ? .88 : 1);
+    const ls = labelScr[i]; ls.x = x; ls.y = y; ls.vis = vis; ls.s = s;
+    const el = labels[i];
+    el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-100%) scale(' + s.toFixed(3) + ')';
+    el.style.opacity = vis ? 1 : 0;
+  }
+}
+
+// ---------- 相機 ----------
+function applyCam() {
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  camera.position.set(cam.tx + cam.dist * Math.sin(cam.yaw) * cp, cam.ty + cam.dist * sp, cam.tz + cam.dist * Math.cos(cam.yaw) * cp);
+  camera.lookAt(cam.tx, cam.ty, cam.tz);
+  if (Math.abs(cam.shift) > .001) camera.setViewOffset(W, H, 0, cam.shift * H, W, H); else if (camera.view && camera.view.enabled) camera.clearViewOffset();
+  camera.updateMatrixWorld();
+}
+function clampDist() { cam.dist = clamp(cam.dist, fit.dist * .5, fit.dist * 1.12); }
+function computeFit() {
+  const fc = new T.PerspectiveCamera(FOV, W / H, .5, 500);
+  const labelsP = []; for (let i = 0; i < 11; i++) { labelWorld(i, tmpV); labelsP.push(tmpV.clone().setY(tmpV.y - Math.sin(time * 1.6 + i * .7) * .16 + .16)); }
+  const rim = []; for (let k = 0; k < 36; k++) { const a = k / 36 * TAU; rim.push(new T.Vector3(Math.cos(a) * RING_RX * 1.08, 0, Math.sin(a) * RING_RZ * 1.08)); }
+  const topM = 96, side = 34, bot = 46, v = new T.Vector3();
+  const ok = (dist) => {
+    fc.position.set(0 + dist * 0, 1.2 + dist * Math.sin(PITCH_DEF), dist * Math.cos(PITCH_DEF)); fc.lookAt(0, 1.2, 0); fc.updateProjectionMatrix(); fc.updateMatrixWorld();
+    for (const p of labelsP) { v.copy(p).project(fc); const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; if (x < side || x > W - side || y < topM + 62 || y > H - bot) return false; }
+    if (W / H > 1.05) for (const p of rim) { v.copy(p).project(fc); const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; if (x < 8 || x > W - 8 || y < topM - 20 || y > H - 8) return false; }
+    return true;
+  };
+  let lo = 8, hi = 180;
+  for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (ok(mid)) hi = mid; else lo = mid; }
+  fit.dist = hi * 1.01;
+}
+function animTo(to, dur, cb) {
+  const from = Object.assign({}, cam); to = Object.assign({}, from, to);
+  to.yaw = from.yaw + wrapAngle(to.yaw - from.yaw);
+  anim = { from, to, t: 0, dur: dur || .8, cb };
+}
+function stepAnim(dt) {
+  if (!anim) return;
+  anim.t += dt; const k = easeIO(Math.min(1, anim.t / anim.dur));
+  ['tx', 'ty', 'tz', 'yaw', 'pitch', 'dist', 'shift'].forEach(p => { cam[p] = lerp(anim.from[p], anim.to[p], k); });
+  if (anim.t >= anim.dur) { const cb = anim.cb; anim = null; if (cb) cb(); }
+}
+
+// ---------- 點選 ----------
+function pickAt(cx, cy) {
+  const r = canvas.getBoundingClientRect(); const x = cx - r.left, y = cy - r.top;
+  let best = -2, bd = 1e9;
+  for (let i = 0; i < 11; i++) { const ls = labelScr[i]; if (!ls.vis) continue; const d = Math.hypot(x - ls.x, y - (ls.y - 30 * ls.s)); if (d < 30 * ls.s && d < bd) { bd = d; best = i === 10 ? -1 : i; } }
+  if (best !== -2) return best;
+  ndc.set(x / r.width * 2 - 1, -(y / r.height) * 2 + 1); raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObjects(hitMeshes, false);
+  return hits.length ? hits[0].object.userData.idx : -2;
+}
+function bindInput() {
+  const ptrs = new Map(); let down = null, pinch = 0, vel = 0;
+  canvas.addEventListener('pointerdown', e => {
+    if (uiLock) return;
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) { }
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+    if (ptrs.size === 2) { const a = [...ptrs.values()]; pinch = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); down = null; }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (uiLock) return;
+    if (!ptrs.has(e.pointerId)) { if (e.pointerType === 'mouse') { hoverIdx = pickAt(e.clientX, e.clientY); canvas.style.cursor = hoverIdx !== -2 ? 'pointer' : 'grab'; } return; }
+    const p = ptrs.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptrs.size === 1) {
+      if (down) down.moved += Math.abs(dx) + Math.abs(dy);
+      if (!down || down.moved > 6) { cam.yaw = clamp(cam.yaw - dx * .0058, -YAW_MAX, YAW_MAX); cam.pitch = clamp(cam.pitch + dy * .0032, PITCH_MIN, PITCH_MAX); vel = -dx * .0058; canvas.style.cursor = 'grabbing'; }
+    } else if (ptrs.size === 2) {
+      const a = [...ptrs.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      if (pinch > 0) { cam.dist = cam.dist * pinch / d; clampDist(); userZoomed = true; } pinch = d;
+    }
+  });
+  const up = e => {
+    if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
+    if (uiLock) return;
+    if (down && ptrs.size === 0 && down.moved <= 6 && performance.now() - down.t < 700) {
+      const i = pickAt(e.clientX, e.clientY);
+      if (i !== -2 && World.onPick) World.onPick(i === -1 ? 'bonus' : 'level', i);
+    }
+    if (ptrs.size === 0) { canvas.style.cursor = 'grab'; down = null; yawVel = vel; vel = 0; }
+  };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', () => { if (!ptrs.size) hoverIdx = -2; });
+  canvas.addEventListener('wheel', e => { if (uiLock) return; e.preventDefault(); cam.dist *= Math.exp(e.deltaY * .0012); clampDist(); userZoomed = true; }, { passive: false });
+  window.addEventListener('keydown', e => {
+    if (uiLock) return;
+    if (e.key === 'ArrowLeft') cam.yaw = clamp(cam.yaw + .12, -YAW_MAX, YAW_MAX); else if (e.key === 'ArrowRight') cam.yaw = clamp(cam.yaw - .12, -YAW_MAX, YAW_MAX);
+    else if (e.key === 'ArrowUp') cam.pitch = clamp(cam.pitch - .05, PITCH_MIN, PITCH_MAX); else if (e.key === 'ArrowDown') cam.pitch = clamp(cam.pitch + .05, PITCH_MIN, PITCH_MAX);
+  });
+}
+let yawVel = 0;
+
+// ---------- 主迴圈 ----------
+const cWarm = new T.Color(.2, .15, .06), cTmp = new T.Color();
+function winColor(base, flashK) { cTmp.setHex(base); if (flashK > 0) cTmp.lerp(new T.Color(0xffffff), flashK * .85); return cTmp; }
+function tick(dt) {
+  time += dt;
+  stepAnim(dt);
+  if (!anim && !uiLock) { cam.yaw = clamp(cam.yaw + yawVel, -YAW_MAX, YAW_MAX); yawVel *= Math.pow(.02, dt); if (Math.abs(yawVel) < 1e-5) yawVel = 0; }
+  applyCam();
+  // 建築
+  B.forEach((b, i) => {
+    const tgt = hoverIdx === i && !uiLock ? 1 : 0; b.hover = lerp(b.hover, tgt, Math.min(1, dt * 10));
+    b.group.scale.setScalar(1 + .07 * b.hover);
+    b.bodyM.emissive.setRGB(.22 * b.hover, .17 * b.hover, .07 * b.hover);
+    const ft = time - b.flash, fk = ft >= 0 && ft < .7 ? Math.sin(ft / .7 * Math.PI) : 0;
+    b.wlM.color.copy(winColor(b.done ? WIN_ON : WIN_LIT, fk)); if (b.wd) b.wdM.color.copy(winColor(b.done ? WIN_ON : WIN_DIM, fk));
+    if (b.done) {
+      const p = clamp((time - b.doneT) / .7, 0, 1), s = p < 1 ? 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2) : 1;
+      b.flag.scale.setScalar(Math.max(.001, s)); b.flag.rotation.y = Math.sin(time * 2 + i) * .18;
+      b.check.scale.set(.85 * Math.max(.001, s), .85 * Math.max(.001, s), 1);
+    }
+  });
+  // 樹
+  if (treeObj) {
+    const t = treeObj;
+    t.starLit = lerp(t.starLit, t.starTarget, Math.min(1, dt * 3));
+    t.starM.color.setHex(0xd9c47a).lerp(new T.Color(0xffe24d), t.starLit);
+    t.star.rotation.y += dt * (.6 + t.starLit * 1.4);
+    const sc = 1 + Math.sin(time * 3) * .04 * t.starLit; t.star.scale.setScalar(sc);
+    const g = treeGlow, n = t.all.length;
+    t.all.forEach((o, k) => {
+      if (o.delay > 0) { o.delay -= dt; } else o.lit = lerp(o.lit, o.target, Math.min(1, dt * 6));
+      o.pop = Math.max(0, o.pop - dt * 1.6);
+      o.mat.color.copy(o.off).lerp(o.on, o.lit);
+      o.mesh.scale.setScalar(o.r * (1 + o.lit * .15 + Math.sin(o.pop * Math.PI) * .9));
+      g.size[k] = o.r * (o.r > .1 ? 7 : 8) * (1 + o.pop * 1.2); g.alpha[k] = (k < 12 ? .12 : .1) + o.lit * (.5 + .2 * Math.sin(time * 3 + k)) + o.pop * .4;
+    });
+    g.size[n] = 2.0 * (0.4 + t.starLit); g.alpha[n] = .3 + t.starLit * (.45 + .15 * Math.sin(time * 4));
+    g.aSize.needsUpdate = g.aAlpha.needsUpdate = true;
+  }
+  // 營火
+  if (campfire) {
+    const cf = campfire, k = 1 + cf.big * .75;
+    cf.flames.forEach((f, i) => { const fl = 1 + Math.sin(time * (9 + i * 3) + i) * .16 + Math.sin(time * 17 + i * 2) * .08; f.scale.set(k * (1 + Math.sin(time * 7 + i) * .05), k * fl, k); f.position.y = f.userData.y + f.userData.h * k * fl / 2; });
+    fireLight.intensity = (.5 + cf.big * .6) * (1 + Math.sin(time * 14) * .12);
+  }
+  updateElves(dt); updateEmitters(dt); updateSnow(dt);
+  updateAmbient(dt);
+  if (ferris) { ferris.wheel.rotation.z -= dt * .08; ferris.gond.forEach(g => { g.rotation.z = -ferris.wheel.rotation.z; }); }
+  mists.forEach(m => { const b = m.userData.base; m.position.x = b.x + Math.sin(time * .05 + m.userData.ph) * 4; });
+  if (treeLight && treeObj) treeLight.intensity = .35 + treeObj.starLit * .9;
+  updateLabels();
+  renderer.render(scene, camera);
+}
+
+// ---------- 版面 ----------
+function resize() {
+  W = window.innerWidth; H = window.innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+  uPxU.value = H * DPR / (2 * Math.tan(FOV * Math.PI / 360));
+  computeFit();
+  if (!userZoomed && !overview && !anim) cam.dist = fit.dist; else clampDist();
+}
+
+function init(canvasEl, labelsContainer) {
+  canvas = canvasEl; labelsEl = labelsContainer;
+  renderer = new T.WebGLRenderer({ canvas, antialias: !MOBILE || window.devicePixelRatio < 2, alpha: true, powerPreference: 'high-performance' });
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  scene = new T.Scene(); scene.fog = new T.Fog(0x6a5598, 34, 112);
+  camera = new T.PerspectiveCamera(FOV, 1, .5, 500);
+  hemi = new T.HemisphereLight(0x8f94e8, 0x5a4096, .78); scene.add(hemi);
+  const warmFill = new T.DirectionalLight(0xff9a5e, .18); warmFill.position.set(10, 8, 22); scene.add(warmFill);
+  sun = new T.DirectionalLight(0xb4c0ff, .42); sun.position.set(-16, 28, 12); sun.castShadow = true;
+  const sm = MOBILE ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
+  Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 24, bottom: -24, near: 1, far: 80 });
+  sun.shadow.bias = -.0007; sun.shadow.normalBias = .05; sun.shadow.radius = 3; scene.add(sun);
+  checkTex = checkTexture();
+  planeG = new T.PlaneGeometry(1, 1);
+  shadowMat = new T.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  buildGround(); buildBuildings(); buildPlaza(); buildPaths(); buildTree(); buildCampfire();
+  buildScenery(); buildForest(); buildBackdrop(); buildElves(); buildParticles(); buildDeco(); buildShadows(); buildLabels();
+  treeLight = new T.PointLight(0xffc27a, .5, 16, 2); treeLight.position.set(0, 4, 0); scene.add(treeLight);
+  const avLight = new T.PointLight(0xffb070, .5, 14, 2); avLight.position.set(0, 3, 9.5); scene.add(avLight);
+  B.forEach(() => state.done.push(false));
+  for (let i = 0; i < 24; i++) state.bonusLit.push(false);
+  bindInput(); resize();
+  window.addEventListener('resize', resize);
+  cam.dist = fit.dist; cam.ty = 1.2;
+  let last = performance.now();
+  const loop = (now) => { const dt = Math.min(.05, (now - last) / 1000); last = now; tick(dt); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  canvas.style.cursor = 'grab';
+}
+
+// ---------- 對外 API ----------
+const API = {
+  onPick: null,
+  init,
+  setLock(v) { uiLock = v; if (v) { hoverIdx = -2; canvas.style.cursor = 'default'; } else canvas.style.cursor = 'grab'; },
+  showLabels(v) { labelsVisible = v; labelsEl.classList.toggle('hide', !v); },
+  focusLevel(i, cb) {
+    const b = B[i]; if (!overview) overview = Object.assign({}, cam);
+    b.flash = time + .55;
+    animTo({ tx: b.pos.x, ty: 1.3, tz: b.pos.z, yaw: clamp(b.phi, -1.3, 1.3), pitch: .62, dist: Math.max(12, Math.min(16, fit.dist * .4)), shift: 0 }, .8, cb);
+  },
+  focusBonus(cb) {
+    if (!overview) overview = Object.assign({}, cam);
+    animTo({ tx: 0, ty: 3.4, tz: 0, pitch: .5, dist: Math.max(22, fit.dist * .72), shift: W < 560 ? .2 : .23 }, .8, cb);
+  },
+  release(cb) {
+    if (!overview) { if (cb) cb(); return; }
+    const o = overview; overview = null; animTo(o, .8, cb);
+  },
+  setLevelDone(i, on) {
+    const b = B[i]; b.done = on; b.flag.visible = on; b.check.visible = on; if (on) b.doneT = time; labels[i].classList.toggle('done', on);
+  },
+  setAllDone(v) {
+    state.allDone = v; campfire.bigTarget = v ? 1 : 0; treeObj.starTarget = v ? 1 : 0;
+    treeObj.base.forEach((o, k) => { o.target = v ? 1 : 0; o.delay = v ? k * .12 : 0; if (!v) o.lit = 0; });
+    labels[10].classList.toggle('locked', !v);
+  },
+  setBonusBulb(i, on) { const o = treeObj.bonus[i]; o.target = on ? 1 : 0; if (on) { o.pop = 1; } else o.lit = 0; },
+  reset() {
+    B.forEach((b, i) => API.setLevelDone(i, false));
+    API.setAllDone(false); treeObj.bonus.forEach((o, i) => API.setBonusBulb(i, false));
+    anim = null; overview = null; userZoomed = false; cam.tx = 0; cam.ty = 1.2; cam.tz = 0; cam.yaw = 0; cam.pitch = PITCH_DEF; cam.shift = 0; cam.dist = fit.dist; yawVel = 0;
+    elves.forEach(e => { if (e.d.type === 'walk') e.s = rr(0, e.len); else { e.root.position.set(e.home.x, 0, e.home.z); } });
+  },
+  setCam(o) { Object.assign(cam, o); applyCam(); },
+  burstTree() { treeObj.bonus.forEach(o => { o.pop = Math.max(o.pop, .6); }); },
+  debug() {
+    const overlaps = [];
+    for (let i = 0; i < occ.length; i++) for (let j = i + 1; j < occ.length; j++) { const a = occ[i], b = occ[j]; if (Math.hypot(a.x - b.x, a.z - b.z) < a.r + b.r - .001) overlaps.push([a.name, b.name, +Math.hypot(a.x - b.x, a.z - b.z).toFixed(2), +(a.r + b.r).toFixed(2)]); }
+    const ungrounded = placed.filter(p => Math.abs(p.minY) > .005).map(p => p.name + ':' + p.minY.toFixed(3));
+    const low=B.map(b=>{const p=b.body.geometry.attributes.position;let m=1e9,at=null;for(let i=0;i<p.count;i++){if(p.getY(i)<m){m=p.getY(i);at=[+p.getX(i).toFixed(2),+p.getZ(i).toFixed(2)];}}return [+m.toFixed(3),at];});
+    return { low, overlaps, ungrounded, fit: fit.dist, cam: Object.assign({}, cam), calls: renderer.info.render.calls, tris: renderer.info.render.triangles, count: placed.length, labelScr: labelScr.map(l => [Math.round(l.x), Math.round(l.y)]) };
+  }
+};
+return API;
+})();
+
+/* =====================================================================
+   遊戲流程與介面（不依賴題目內容）
+   ===================================================================== */
+(function () {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const overlay = $('#overlay');
+const LV_MAX = 8, FINAL_ALL = FINAL.vocab.length + FINAL.grammar.length;
+const QS = FINAL.vocab.map(q => Object.assign({ kind: 'vocab' }, q)).concat(FINAL.grammar.map(q => Object.assign({ kind: 'grammar' }, q)));
+const LETTERS = ['A', 'B', 'C', 'D'];
+let st, current = null, busy = false, restartTimer = null;
+
+function freshState() {
+  return {
+    lv: LEVELS.map(() => ({ done: false, score: 0, sel: Array(LV_MAX).fill(''), locked: Array(LV_MAX).fill(false), checked: false })),
+    fin: { ans: Array(QS.length).fill(null), idx: 0, finished: false },
+    wrong: new Map()
+  };
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const doneCount = () => st.lv.filter(l => l.done).length;
+const levelTotal = () => st.lv.reduce((a, l) => a + l.score, 0);
+const bonusTotal = () => st.fin.ans.filter(a => a && a.right).length;
+
+/* ---------- 試算表連動（Google Apps Script） ---------- */
+let who = null;
+try { who = JSON.parse(localStorage.getItem('ww_who') || 'null'); } catch (e) { who = null; }
+function sheetOn() { return !!(SHEET_CONFIG && SHEET_CONFIG.url); }
+function sendLog(o) {
+  if (!sheetOn() || !who) return;
+  const body = JSON.stringify(Object.assign({ cls: who.cls, no: who.no, name: who.name, total: levelTotal() + bonusTotal(), done: doneCount() }, o));
+  try { fetch(SHEET_CONFIG.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, keepalive: true }).catch(() => {}); } catch (e) {}
+}
+function askWho() {
+  const v = who || { cls: '', no: '', name: '' };
+  const inp = 'style="width:100%;box-sizing:border-box;padding:10px;border:2px solid #d6e8f5;border-radius:10px;font-size:16px;margin:4px 0 10px"';
+  showModal('<div class="card small"><div class="chead blue"><span class="lvbadge">👤</span><h2>先登記一下<small>成績會自動記錄給老師</small></h2></div><div class="cbody">' +
+    '<label>班級<input id="wCls" ' + inp + ' value="' + esc(v.cls) + '" placeholder="例如 801"></label>' +
+    '<label>座號<input id="wNo" ' + inp + ' value="' + esc(v.no) + '" inputmode="numeric" placeholder="例如 12"></label>' +
+    '<label>姓名<input id="wName" ' + inp + ' value="' + esc(v.name) + '" placeholder="王小明"></label><div id="wMsg" style="color:#e8505b;min-height:1.2em"></div></div>' +
+    '<div class="cfoot"><span class="spacer"></span><button class="btn" id="wGo">開始闖關</button></div></div>', 'dim');
+  $('#wGo').onclick = () => {
+    const cls = $('#wCls').value.trim(), no = $('#wNo').value.trim(), name = $('#wName').value.trim();
+    if (!cls || !no || !name) { $('#wMsg').textContent = '三個欄位都要填喔！'; return; }
+    who = { cls, no, name }; try { localStorage.setItem('ww_who', JSON.stringify(who)); } catch (e) {}
+    hideModal(); sendLog({ type: 'login' });
+  };
+}
+function toast(msg, ms) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+function updateTop() {
+  const d = doneCount();
+  $('#progText').textContent = '已完成 ' + d + ' / 10';
+  $('#progFill').style.width = (d / 10 * 100) + '%';
+  $('#scoreText').textContent = (levelTotal() + bonusTotal()) + ' 分';
+  const n = st.wrong.size, em = $('#nlCount'); em.textContent = n; em.classList.toggle('zero', n === 0);
+  $('#btnResult').style.display = st.fin.finished ? '' : 'none';
+}
+function showModal(html, mode) {
+  overlay.className = 'show ' + (mode || 'dim'); overlay.innerHTML = html;
+  overlay.scrollTop = 0;
+}
+function hideModal() { overlay.className = ''; overlay.innerHTML = ''; }
+
+// 取出含有第 n 個空格的那一句
+function sentenceWith(text, n) {
+  const flat = text.replace(/\n+/g, ' '); const out = []; let cur = '';
+  for (let k = 0; k < flat.length; k++) {
+    cur += flat[k];
+    if ('.!?'.indexOf(flat[k]) >= 0 && (k === flat.length - 1 || flat[k + 1] === ' ') && !/\b(St|No|Mr|Dr)\.$/.test(cur)) { out.push(cur.trim()); cur = ''; }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  const s = out.find(x => x.indexOf('[[' + n + ']]') >= 0) || '';
+  return s;
+}
+function fillSentence(text, n, html) {
+  return esc(sentenceWith(text, n)).replace(/\[\[(\d)\]\]/g, (m, k) => Number(k) === n ? html : '<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>');
+}
+const zhOf = (L, w) => { const b = L.bank.find(x => x.w === w); return b ? b.zh : ''; };
+
+// ---------------- 關卡 ----------------
+function openLevel(i) {
+  if (busy) return; busy = true; current = { type: 'level', i };
+  World.setLock(true); World.showLabels(false);
+  World.focusLevel(i, () => { renderLevel(i); busy = false; });
+}
+function levelHTML(i) {
+  const L = LEVELS[i], S = st.lv[i];
+  const opts = '<option value="">(#)</option>' + L.bank.map(b => '<option value="' + esc(b.w) + '">' + esc(b.w) + '</option>').join('');
+  const paras = L.text.split(/\n\s*\n/).map(p => '<p>' + esc(p).replace(/\[\[(\d)\]\]/g, (m, n) => '<select class="blank" data-n="' + n + '" aria-label="blank ' + n + '">' + opts.replace('(#)', '(' + n + ')') + '</select>') + '</p>').join('');
+  const bank = '<div class="bank"><div class="lbl">WORD BANK（每個字只能用一次，有 2 個是多餘的）</div>' + L.bank.map(b => '<span class="chip" data-w="' + esc(b.w) + '">' + esc(b.w) + '</span>').join('') + '</div>';
+  return '<div class="card" role="dialog" aria-modal="true"><div class="chead"><span class="lvbadge">Level ' + (i + 1) + '</span><h2>' + esc(L.title) + '<small>' + esc(L.zhTitle) + '　·　' + esc(L.unit) + '</small></h2></div>' +
+    '<div class="cbody" id="lvBody">' + bank + '<div class="passage">' + paras + '</div><div id="sumBox"></div></div>' +
+    '<div class="cfoot"><div class="res" id="resBox"></div><span class="msg" id="msgBox"></span><span class="spacer"></span>' +
+    '<button class="btn ghost" id="bClose">關閉</button><button class="btn gold" id="bRetry" style="display:none">再試一次</button><button class="btn green" id="bCheck">檢查答案</button></div></div>';
+}
+function renderLevel(i) {
+  const L = LEVELS[i], S = st.lv[i];
+  showModal(levelHTML(i), 'dim');
+  const sels = [...overlay.querySelectorAll('select.blank')];
+  sels.forEach(s => {
+    const n = Number(s.dataset.n) - 1; s.value = S.sel[n] || '';
+    if (s.value) s.classList.add('filled');
+    s.addEventListener('change', () => { S.sel[n] = s.value; s.classList.toggle('filled', !!s.value); $('#msgBox').textContent = ''; refreshChips(); });
+  });
+  refreshChips();
+  $('#bClose').onclick = closeLevel;
+  $('#bCheck').onclick = () => checkLevel(i);
+  $('#bRetry').onclick = () => retryLevel(i);
+  if (S.checked) applyChecked(i, false);
+}
+function refreshChips() {
+  const used = new Set([...overlay.querySelectorAll('select.blank')].map(s => s.value).filter(Boolean));
+  overlay.querySelectorAll('.chip').forEach(c => c.classList.toggle('used', used.has(c.dataset.w)));
+}
+function checkLevel(i) {
+  const L = LEVELS[i], S = st.lv[i];
+  const sels = [...overlay.querySelectorAll('select.blank')];
+  const empty = sels.filter(s => !s.value).length;
+  if (empty) { $('#msgBox').textContent = '還有 ' + empty + ' 個空格沒選喔！'; return; }
+  const vals = sels.map(s => s.value);
+  let score = 0;
+  sels.forEach((s, k) => {
+    const right = s.value === L.answers[k], key = 'L' + i + '-' + (k + 1);
+    S.sel[k] = s.value; S.locked[k] = right; if (right) score++;
+    if (right) st.wrong.delete(key); else st.wrong.set(key, { kind: 'level', i, n: k + 1, yours: s.value, correct: L.answers[k] });
+  });
+  S.score = score; S.checked = true; S.pendingDone = !S.done; S.done = true;
+  applyChecked(i, true); updateTop();
+  sendLog({ type: 'level', level: i + 1, title: L.zhTitle || L.title, score, max: LV_MAX, wrong: sels.map((s, k) => s.value === L.answers[k] ? '' : '(' + (k + 1) + ')' + s.value + '→' + L.answers[k]).filter(Boolean).join('；') });
+}
+function applyChecked(i, scroll) {
+  const L = LEVELS[i], S = st.lv[i];
+  const sels = [...overlay.querySelectorAll('select.blank')];
+  let wrong = 0;
+  sels.forEach((s, k) => {
+    const right = S.sel[k] === L.answers[k];
+    s.classList.remove('ok', 'bad'); s.classList.add(right ? 'ok' : 'bad'); s.disabled = true; if (!right) wrong++;
+  });
+  const perfect = wrong === 0;
+  $('#resBox').className = 'res' + (perfect ? ' perfect' : '');
+  $('#resBox').innerHTML = (perfect ? '🎉 全對！' : '本關得分') + ' <span class="sc">' + S.score + ' / ' + LV_MAX + '</span>';
+  $('#bCheck').style.display = 'none'; $('#bRetry').style.display = perfect ? 'none' : '';
+  $('#msgBox').textContent = perfect ? '' : (wrong + ' 題答錯，已記進 Santa\'s Naughty List');
+  // 摘要與重點
+  const rows = L.answers.map((w, k) => '<tr class="' + (S.sel[k] === w ? '' : 'wr') + '"><td>(' + (k + 1) + ')</td><td><b>' + esc(w) + '</b></td><td>' + esc(zhOf(L, w)) + '</td></tr>').join('');
+  const ph = L.phrases.map(p => '<tr><td></td><td><b>' + esc(p[0]) + '</b></td><td>' + esc(p[1]) + '</td></tr>').join('');
+  const dis = L.bank.filter(b => b.d).map(b => esc(b.w) + ' ' + esc(b.zh)).join('、');
+  $('#sumBox').innerHTML = '<div class="sum"><h3>📖 中文摘要</h3><p>' + esc(L.summary) + '</p>' +
+    '<h3>🔑 重點單字（本篇答案）</h3><table class="vt"><tr><th>空格</th><th>單字</th><th>中文</th></tr>' + rows + '</table>' +
+    '<h3>🧩 重點片語</h3><table class="vt"><tr><th></th><th>片語</th><th>中文</th></tr>' + ph + '</table>' +
+    '<div class="muted">多餘的干擾字：' + dis + '</div></div>';
+  if (scroll) setTimeout(() => { const sb = $('#sumBox'); const body = $('#lvBody'); if (body && sb) body.scrollTo({ top: sb.offsetTop - 60, behavior: 'smooth' }); }, 80);
+}
+function retryLevel(i) {
+  const S = st.lv[i];
+  const sels = [...overlay.querySelectorAll('select.blank')];
+  sels.forEach((s, k) => {
+    s.classList.remove('ok', 'bad');
+    if (S.locked[k]) { s.classList.add('ok'); s.disabled = true; } else { s.disabled = false; s.value = ''; S.sel[k] = ''; s.classList.remove('filled'); }
+  });
+  S.checked = false; refreshChips();
+  $('#sumBox').innerHTML = ''; $('#resBox').innerHTML = '已答對的空格保留，重選答錯的吧！'; $('#resBox').className = 'res';
+  $('#msgBox').textContent = ''; $('#bRetry').style.display = 'none'; $('#bCheck').style.display = '';
+}
+function closeLevel() {
+  const i = current.i, S = st.lv[i]; hideModal(); busy = true;
+  World.release(() => { World.showLabels(true); World.setLock(false); busy = false; current = null; });
+  if (S.done) {
+    World.setLevelDone(i, true);
+    if (doneCount() === 10 && !st.allDone) {
+      st.allDone = true; World.setAllDone(true);
+      setTimeout(() => toast('🎄 10 棟全部完成！去挑戰中央聖誕樹的加分關吧', 4200), 700);
+    } else if (S.pendingDone) setTimeout(() => toast('✅ Level ' + (i + 1) + ' 完成！', 1800), 500);
+    S.pendingDone = false;
+  }
+}
+
+// ---------------- 加分關 ----------------
+function openBonus() {
+  if (busy) return;
+  if (doneCount() < 10) { toast('先完成所有建築喔！（目前 ' + doneCount() + ' / 10）'); return; }
+  if (st.fin.finished) { showResults(); return; }
+  busy = true; current = { type: 'bonus' }; World.setLock(true); World.showLabels(false);
+  World.focusBonus(() => { renderBonus(); busy = false; });
+}
+function renderBonus() {
+  const F = st.fin, k = F.idx, q = QS[k], a = F.ans[k];
+  const part = q.kind === 'vocab' ? 'Part 1 · 單字' : 'Part 2 · 文法';
+  const blank = esc(q.q).replace('______', '<span style="border-bottom:3px solid #ffb83d;padding:0 18px">&nbsp;</span>');
+  const opts = q.opts.map((o, j) => {
+    let cls = '', dis = '';
+    if (a) { dis = ' disabled'; if (j === q.ans) cls = ' right'; else if (j === a.pick) cls = ' wrong'; }
+    return '<button class="opt' + cls + '" data-j="' + j + '"' + dis + '><b>' + LETTERS[j] + '</b>' + esc(o) + '</button>';
+  }).join('');
+  let expl = '';
+  if (a) {
+    const title = q.kind === 'vocab' ? '單字解析' : '文法重點：' + esc(q.point);
+    expl = '<div class="expl"><div class="tt">' + (a.right ? '✅ 答對了！+1 分，聖誕樹多亮一盞燈' : '❌ 正確答案是 (' + LETTERS[q.ans] + ') ' + esc(q.opts[q.ans])) + '</div><div>' + title + '：' + esc(q.zh) + '</div></div>';
+  }
+  const last = k === QS.length - 1;
+  const html = '<div class="card" role="dialog"><div class="chead gold"><span class="lvbadge">★ BONUS</span><h2>' + part + '<small>第 ' + (k + 1) + ' / ' + QS.length + ' 題　·　目前加分 ' + bonusTotal() + ' 分</small></h2><div class="qprog"><i style="width:' + (k / QS.length * 100) + '%"></i></div></div>' +
+    '<div class="cbody"><div class="qtext">' + blank + '</div><div class="opts">' + opts + '</div>' + expl + '</div>' +
+    '<div class="cfoot"><span class="spacer"></span><button class="btn ghost" id="qExit">先離開</button>' + (a ? '<button class="btn gold" id="qNext">' + (last ? '看結算 🏆' : '下一題 ▶') + '</button>' : '') + '</div></div>';
+  showModal(html, 'sheet');
+  overlay.querySelectorAll('.opt').forEach(b => b.onclick = () => answerBonus(Number(b.dataset.j)));
+  $('#qExit').onclick = exitBonus;
+  if ($('#qNext')) $('#qNext').onclick = nextBonus;
+}
+function answerBonus(j) {
+  const F = st.fin, k = F.idx, q = QS[k]; if (F.ans[k]) return;
+  const right = j === q.ans; F.ans[k] = { pick: j, right };
+  const key = 'F' + k;
+  if (right) { World.setBonusBulb(k, true); st.wrong.delete(key); } else st.wrong.set(key, { kind: 'final', k, yours: q.opts[j], correct: q.opts[q.ans] });
+  updateTop(); renderBonus();
+}
+function nextBonus() {
+  const F = st.fin;
+  if (F.idx < QS.length - 1) { F.idx++; renderBonus(); return; }
+  F.finished = true; updateTop(); hideModal(); busy = true;
+  sendLog({ type: 'bonus', score: bonusTotal(), max: QS.length, wrong: QS.map((q, k) => F.ans[k] && !F.ans[k].right ? 'Q' + (k + 1) + ' ' + q.opts[F.ans[k].pick] + '→' + q.opts[q.ans] : '').filter(Boolean).join('；') });
+  World.release(() => { World.setLock(false); World.showLabels(true); busy = false; current = null; showResults(); });
+}
+function exitBonus() {
+  hideModal(); busy = true;
+  World.release(() => { World.showLabels(true); World.setLock(false); busy = false; current = null; });
+}
+
+// ---------------- 錯題本 ----------------
+function openNaughty() {
+  if (busy && !overlay.classList.contains('show')) return;
+  const items = [...st.wrong.entries()];
+  const lvItems = items.filter(e => e[1].kind === 'level').sort((a, b) => a[1].i - b[1].i || a[1].n - b[1].n);
+  const fItems = items.filter(e => e[1].kind === 'final').sort((a, b) => a[1].k - b[1].k);
+  let body = '';
+  if (!items.length) body = '<div class="nl-empty">🎄 目前沒有錯題<br>Santa 非常滿意！</div>';
+  else {
+    body += '<div class="muted" style="margin:0 0 10px">答錯的題目都記在這裡。重做後答對，就會從名單上消失！</div>';
+    lvItems.forEach(([key, w]) => {
+      const L = LEVELS[w.i];
+      body += '<div class="nl-item"><div class="src"><span>Level ' + (w.i + 1) + ' · ' + esc(L.title) + ' · (' + w.n + ')</span><button class="mini" data-redo="' + w.i + '">去重做</button></div>' +
+        fillSentence(L.text, w.n, '<del>' + esc(w.yours) + '</del> <ins>' + esc(w.correct) + '</ins>') + '<div class="zh">' + esc(w.correct) + '：' + esc(zhOf(L, w.correct)) + '</div></div>';
+    });
+    fItems.forEach(([key, w]) => {
+      const q = QS[w.k];
+      body += '<div class="nl-item"><div class="src"><span>★ 加分關 · ' + (q.kind === 'vocab' ? '單字' : '文法') + ' 第 ' + (w.k + 1) + ' 題</span></div>' +
+        esc(q.q).replace('______', '<del>' + esc(w.yours) + '</del> <ins>' + esc(w.correct) + '</ins>') + '<div class="zh">' + esc(q.zh) + '</div></div>';
+    });
+  }
+  const prevMode = overlay.className, prevHTML = overlay.innerHTML;
+  const keep = current && (current.type === 'level' || current.type === 'bonus');
+  const html = '<div class="card"><div class="chead blue"><span class="lvbadge">🎅</span><h2>Santa\'s Naughty List<small>錯題本　·　共 ' + items.length + ' 題</small></h2></div><div class="cbody">' + body + '</div><div class="cfoot"><span class="spacer"></span><button class="btn" id="nlClose">' + (keep ? '回到題目' : '回到村莊') + '</button></div></div>';
+  showModal(html, 'dim');
+  $('#nlClose').onclick = () => { if (keep) { overlay.className = prevMode; overlay.innerHTML = prevHTML; rebind(); } else hideModal(); };
+  overlay.querySelectorAll('[data-redo]').forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.redo); hideModal();
+    if (current && current.type === 'level') { current = null; busy = false; }
+    if (!current) { busy = false; World.setLock(false); }
+    setTimeout(() => openLevel(i), 50);
+  });
+}
+// 從錯題本回到原本彈窗時，重新綁定事件
+function rebind() {
+  if (!current) return;
+  if (current.type === 'level') renderLevel(current.i);
+  else if (current.type === 'bonus') renderBonus();
+}
+
+// ---------------- 結算 ----------------
+function showResults() {
+  const lt = levelTotal(), bt = bonusTotal(), total = lt + bt, max = LV_MAX * LEVELS.length + QS.length;
+  const pct = Math.round(total / max * 100), stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+  const rows = LEVELS.map((L, i) => '<tr><td>Lv.' + (i + 1) + '</td><td>' + esc(L.zhTitle) + '</td><td><b>' + st.lv[i].score + ' / ' + LV_MAX + '</b></td></tr>').join('');
+  const d = new Date(), ds = d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+  const html = '<div class="card"><div class="chead gold"><span class="lvbadge">🏆</span><h2>Winter Wonderland 結算<small>期末考複習　·　' + ds + '</small></h2></div><div class="cbody">' +
+    '<div class="rs-top"><div class="stars">' + '⭐'.repeat(stars) + '☆'.repeat(3 - stars) + '</div><div class="big">' + total + '<small> / ' + max + '</small></div><div class="muted">總分（10 關 ' + lt + ' + 加分關 ' + bt + '）</div></div>' +
+    '<div class="rs-grid"><div><b>' + doneCount() + ' / 10</b>建築完成</div><div><b>' + bt + ' / ' + QS.length + '</b>加分關</div><div><b>' + pct + '%</b>完成度（得分率）</div></div>' +
+    '<table class="vt"><tr><th>關卡</th><th>文章</th><th>得分</th></tr>' + rows + '<tr><td>★</td><td>聖誕樹加分關（單字 16 + 文法 8）</td><td><b>' + bt + ' / ' + QS.length + '</b></td></tr></table>' +
+    '<div class="muted">錯題本尚有 ' + st.wrong.size + ' 題，答對重做就能清掉。</div></div>' +
+    '<div class="cfoot"><button class="btn red" id="rsRestart">重新開始</button><span class="spacer"></span><button class="btn blue" id="rsNL" style="background:linear-gradient(160deg,#58b8ee,#3a8fd0)">🎅 錯題本</button><button class="btn gold" id="rsCert">🎓 領取證書</button><button class="btn green" id="rsClose">回到村莊</button></div></div>';
+  current = null; showModal(html, 'dim');
+  $('#rsClose').onclick = hideModal;
+  $('#rsNL').onclick = openNaughty;
+  $('#rsCert').onclick = openCert;
+  $('#rsRestart').onclick = (e) => {
+    const b = e.currentTarget;
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '再按一次確認清除'; clearTimeout(restartTimer); restartTimer = setTimeout(() => { b.dataset.sure = ''; b.textContent = '重新開始'; }, 3500); return; }
+    restart();
+  };
+}
+
+// ---------------- 耶誕證書 ----------------
+function drawCert(cv, o) {
+  const W = 1600, H = 1130; cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const SANS = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', SERIF = 'Georgia,"Times New Roman",serif';
+  let bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1b1650'); bg.addColorStop(.55, '#3a2a82'); bg.addColorStop(1, '#6b3f98');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // 雪點與星光
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 160; i++) { g.fillStyle = 'rgba(255,255,255,' + (.2 + rnd() * .6) + ')'; g.beginPath(); g.arc(rnd() * W, rnd() * H, .8 + rnd() * 2.4, 0, 7); g.fill(); }
+  // 邊框
+  g.strokeStyle = '#f5c95c'; g.lineWidth = 10; g.strokeRect(40, 40, W - 80, H - 80);
+  g.lineWidth = 3; g.strokeRect(62, 62, W - 124, H - 124);
+  g.fillStyle = '#f5c95c';
+  [[62, 62], [W - 62, 62], [62, H - 62], [W - 62, H - 62]].forEach(p => { g.beginPath(); g.arc(p[0], p[1], 14, 0, 7); g.fill(); });
+  // 雪花
+  const flake = (x, y, r, a) => { g.save(); g.translate(x, y); g.strokeStyle = 'rgba(255,255,255,' + a + ')'; g.lineWidth = 3; g.lineCap = 'round'; for (let k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, r); g.moveTo(0, r * .55); g.lineTo(r * .22, r * .8); g.moveTo(0, r * .55); g.lineTo(-r * .22, r * .8); g.stroke(); } g.restore(); };
+  flake(150, 170, 46, .85); flake(W - 150, 170, 46, .85); flake(150, H - 170, 38, .6); flake(W - 150, H - 170, 38, .6); flake(300, 120, 22, .5); flake(W - 300, 120, 22, .5);
+  // 小耶誕樹（左右）
+  const tree = (cx, by, sc) => {
+    g.fillStyle = '#6b4226'; g.fillRect(cx - 12 * sc, by - 24 * sc, 24 * sc, 26 * sc);
+    [[0, 150, 90], [60, 115, 72], [115, 85, 52]].forEach((t, i) => { g.fillStyle = ['#1f8f6a', '#27a579', '#34bb8a'][i]; g.beginPath(); g.moveTo(cx - t[2] * sc, by - 24 * sc - t[0] * sc); g.lineTo(cx + t[2] * sc, by - 24 * sc - t[0] * sc); g.lineTo(cx, by - 24 * sc - (t[0] + t[1]) * sc); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(cx - t[2] * .6 * sc, by - 24 * sc - (t[0] + t[1] * .5) * sc); g.lineTo(cx, by - 24 * sc - (t[0] + t[1]) * sc); g.lineTo(cx + t[2] * .6 * sc, by - 24 * sc - (t[0] + t[1] * .5) * sc); g.closePath(); g.globalAlpha = .55; g.fill(); g.globalAlpha = 1; });
+    const cols = ['#ff7a85', '#ffd75e', '#8fd8ff', '#ff9fd0']; [[-40, 50], [30, 70], [-15, 115], [40, 130], [0, 175], [-55, 28]].forEach((b, i) => { g.fillStyle = cols[i % 4]; g.shadowColor = cols[i % 4]; g.shadowBlur = 14; g.beginPath(); g.arc(cx + b[0] * sc, by - 24 * sc - b[1] * sc * .9, 7 * sc, 0, 7); g.fill(); }); g.shadowBlur = 0;
+    g.fillStyle = '#ffe27a'; g.shadowColor = '#ffe27a'; g.shadowBlur = 24; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 9 * sc : 22 * sc; g.lineTo(cx + Math.cos(a) * r, by - 24 * sc - 205 * sc + Math.sin(a) * r); } g.closePath(); g.fill(); g.shadowBlur = 0;
+  };
+  tree(250, H - 105, 1.25); tree(W - 250, H - 105, 1.25);
+  // 文字
+  g.textAlign = 'center'; g.fillStyle = '#ffe9a8'; g.shadowColor = 'rgba(255,200,90,.6)'; g.shadowBlur = 18;
+  g.font = 'italic 700 84px ' + SERIF; g.fillText('Certificate of Achievement', W / 2, 235); g.shadowBlur = 0;
+  g.fillStyle = '#fff'; g.font = '700 58px ' + SANS; g.fillText('❄ 聖誕雪夜學習證書 ❄', W / 2, 322);
+  g.strokeStyle = '#f5c95c'; g.lineWidth = 3; g.beginPath(); g.moveTo(W / 2 - 260, 350); g.lineTo(W / 2 + 260, 350); g.stroke();
+  g.fillStyle = '#d9d3ff'; g.font = '32px ' + SERIF; g.fillText('This certificate is proudly presented to', W / 2, 415);
+  g.fillStyle = '#fff'; g.shadowColor = 'rgba(255,255,255,.5)'; g.shadowBlur = 12;
+  let fs = 120; g.font = '700 ' + fs + 'px ' + SANS; const nm = o.name || '＿＿＿＿＿＿'; while (g.measureText(nm).width > 900 && fs > 50) { fs -= 6; g.font = '700 ' + fs + 'px ' + SANS; }
+  g.fillText(nm, W / 2, 545); g.shadowBlur = 0;
+  g.strokeStyle = '#f5c95c'; g.beginPath(); g.moveTo(W / 2 - 480, 580); g.lineTo(W / 2 + 480, 580); g.stroke();
+  if (o.cls) { g.fillStyle = '#d9d3ff'; g.font = '34px ' + SANS; g.fillText(o.cls + ' 班　' + o.no + ' 號', W / 2, 635); }
+  g.fillStyle = '#fff'; g.font = '40px ' + SANS;
+  g.fillText('完成「Winter Wonderland 雪景村莊」期末考複習闖關', W / 2, 715);
+  g.fillText('共點亮 ' + o.done + ' 間夜市小屋，總得分 ' + o.total + ' / ' + o.max + '（' + o.pct + '%）', W / 2, 775);
+  g.fillStyle = '#ffd75e'; g.font = '700 54px ' + SANS; g.fillText('獲頒　' + o.title, W / 2, 865);
+  g.fillStyle = '#d9d3ff'; g.font = '30px ' + SERIF; g.fillText('Merry Christmas & Happy New Year!', W / 2, 925);
+  // 日期與簽名
+  g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '30px ' + SANS;
+  g.strokeStyle = '#d9d3ff'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(480, 1010); g.lineTo(760, 1010); g.stroke(); g.fillText('日期　' + o.date, 480, 1048);
+  g.beginPath(); g.moveTo(860, 1010); g.lineTo(1140, 1010); g.stroke(); g.fillText('老師簽名 Teacher', 860, 1048);
+}
+function openCert() {
+  const lt = levelTotal(), bt = bonusTotal(), total = lt + bt, max = LV_MAX * LEVELS.length + QS.length, pct = Math.round(total / max * 100);
+  const title = pct >= 90 ? '聖誕雪夜之星 ★★★' : pct >= 70 ? '聖誕閃亮之星 ★★' : '聖誕努力之星 ★';
+  const d = new Date(), o = { name: who ? who.name : '', cls: who ? who.cls : '', no: who ? who.no : '', done: doneCount(), total, max, pct, title, date: d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() };
+  showModal('<div class="card"><div class="chead gold"><span class="lvbadge">🎓</span><h2>耶誕證書<small>可輸入姓名後下載圖片，印出或傳給家人</small></h2></div><div class="cbody">' +
+    '<label>姓名　<input id="cName" value="' + esc(o.name) + '" style="padding:8px 10px;border:2px solid #d6e8f5;border-radius:10px;font-size:16px;width:60%"></label>' +
+    '<canvas id="certCv" style="width:100%;height:auto;margin-top:10px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.25)"></canvas><div class="muted">若按鈕沒有反應，請在證書上按右鍵（手機長按）選「儲存圖片」。</div></div>' +
+    '<div class="cfoot"><button class="btn ghost" id="cBack">回結算</button><span class="spacer"></span><button class="btn gold" id="cDl">⬇ 下載證書</button></div></div>', 'dim');
+  const cv = $('#certCv'); drawCert(cv, o);
+  $('#cName').oninput = (e) => { o.name = e.target.value.trim(); drawCert(cv, o); };
+  $('#cBack').onclick = showResults;
+  $('#cDl').onclick = async () => {
+    const fn = 'Winter-Wonderland-certificate.png';
+    try {
+      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+      if (dl && dl.save) { const blob = await new Promise(r => cv.toBlob(r, 'image/png')); await dl.save({ filename: fn, data: blob }); return; }
+    } catch (e) { /* 改用一般下載 */ }
+    try { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { toast('請在證書上按右鍵或長按儲存圖片'); }
+  };
+}
+function restart() {
+  hideModal(); st = freshState(); current = null; busy = false; World.reset(); World.setLock(false); World.showLabels(true); updateTop();
+  toast('已重新開始，一起再闖一次吧！', 2200);
+}
+function openHelp() {
+  const html = '<div class="card small"><div class="chead blue"><span class="lvbadge">?</span><h2>怎麼玩</h2></div><div class="cbody"><ol class="help"><li>拖曳（或手指滑動）旋轉視角，滾輪或雙指縮放。</li><li>點選有編號的建築進入關卡，每關 8 格文意選填。</li><li>按「檢查答案」看得分，並閱讀中文摘要與重點單字片語。</li><li>答錯的題目會記進 🎅 Santa\'s Naughty List，之後可以重做。</li><li>10 棟都完成後，點中央聖誕樹挑戰加分關（單字 16 題＋文法 8 題）。</li></ol></div><div class="cfoot"><span class="spacer"></span><button class="btn" id="hpClose">知道了</button></div></div>';
+  showModal(html, 'dim'); $('#hpClose').onclick = hideModal;
+}
+
+// ---------------- 啟動 ----------------
+st = freshState(); st.allDone = false;
+World.onPick = (kind, i) => { if (overlay.classList.contains('show')) return; if (kind === 'level') openLevel(i); else openBonus(); };
+$('#btnNaughty').onclick = () => { if (overlay.classList.contains('show') && current && current.type === 'level' && !overlay.querySelector('#bCheck')) return; openNaughty(); };
+$('#btnResult').onclick = showResults;
+$('#btnHelp').onclick = openHelp;
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && current && current.type === 'level' && overlay.querySelector('#bClose')) closeLevel(); });
+try {
+  (function(){ const c=document.createElement('canvas'),w=innerWidth,h=innerHeight;c.width=w;c.height=h;c.style.cssText='position:absolute;inset:0;width:100%;height:100%';const g=c.getContext('2d');for(let i=0;i<(w<600?45:90);i++){const y=Math.random()*h*.5;g.fillStyle='rgba(255,255,240,'+(.25+Math.random()*.6*(1-y/(h*.6)))+')';g.beginPath();g.arc(Math.random()*w,y,Math.random()*1.3+.3,0,7);g.fill();}$('#sky').appendChild(c);})();
+  World.init($('#gl'), $('#labels'));
+  updateTop();
+  if (sheetOn()) setTimeout(askWho, 400);
+  setTimeout(() => { $('#loading').classList.add('gone'); }, 250);
+  setTimeout(() => { const h = $('#hint'); if (h) h.style.opacity = .0; }, 14000);
+} catch (err) {
+  $('#loading').innerHTML = '😢 場景載入失敗<br><small style="font-weight:500;font-size:14px">' + esc(err && err.message || err) + '</small>';
+  console.error(err);
+}
+window.__dbg = World.debug; window.__LV = LEVELS; window.__game = { busy: () => busy, st: () => st, openLevel, openBonus };
+})();
+
+</script>
+</body>
+</html>
